@@ -13,7 +13,7 @@ Do not make the site public until every box is ticked.
 
 - [x] **Contact email approved** (28 Nov 2026): `maamunur@gmail.com`.
 - [x] **Photo added** (28 Nov 2026): `assets/img/profile.jpg`, from your LinkedIn headshot, 800 × 1000 px, 74 KB.
-- [ ] **Review every page** (homepage + 4 case studies) for accuracy. Every figure is labelled Actual, Ongoing, Forecast or Illustrative.
+- [ ] **Review every page** (homepage + 5 case studies) for accuracy. Every figure is labelled Actual, Ongoing, Forecast or Illustrative.
 - [ ] **Resolve the open items in §6** or leave them out as they are now.
 - [ ] **Confirm Mirsaige management is comfortable** with the case studies as written (no names, values or supplier details are published).
 
@@ -25,8 +25,9 @@ Do not make the site public until every box is ticked.
 maamunur.github.io/
 ├── index.html                 Home page (all main sections)
 ├── 404.html                   "Page not found" page
-├── projects/                  Four case-study pages
+├── projects/                  Five case-study pages
 │   ├── greenfield-concrete-plant.html
+│   ├── capex-equipment-sourcing.html
 │   ├── freeze-dried-food-plant.html
 │   ├── project-controls-dashboard.html
 │   └── sipoc-process-model.html
@@ -34,6 +35,7 @@ maamunur.github.io/
 │   ├── css/style.css          All styling (colours at the top)
 │   ├── js/main.js             Mobile menu, section highlight, footer year
 │   ├── js/dashboard.js        Interactive charts on the dashboard case study (illustrative data)
+│   ├── js/scorecard.js        Interactive supplier scorecard on the CAPEX case study (illustrative scores)
 │   ├── fonts/                 Inter + Source Serif 4 (self-hosted, SIL Open Font Licence)
 │   ├── img/                   Profile photo, favicon, social share image
 │   │   └── projects/          (empty) for future case-study images
@@ -112,7 +114,8 @@ These were left out or kept general because they are not yet confirmed:
 | 5 | Department for Assistant Executive at Navana (2016–2018) | Shown as "Planning" | Correct if different |
 | 6 | OTIF 72% → 91% (on LinkedIn) | Not published | Publish only with evidence |
 | 7 | PMP issue date (Jan vs Nov 2025) | Year only (2025) | Optional: add the month from your PMI record |
-| 8 | SIPOC original image | Illustrative generic version + LinkedIn link | Add your exported SIPOC image (MAINTENANCE.md §5) |
+| 8 | SIPOC content | ✅ Resolved 28 Nov 2026: your actual SIPOC-R is now on the page | — |
+| 10 | Real supplier scores (CAPEX scorecard) | Illustrative scores, Supplier 1–5 | Replace with your evaluation scores in `assets/js/scorecard.js` and change the label to Actual |
 | 9 | Supplier factory visit "late 2026" (freeze-dried plant) | General wording | Adjust if needed |
 
 The **10–18% savings** are attributed to **One Direction Companies Ltd.**, as you instructed on 28 Nov 2026. This replaces an earlier note that placed them at AAA High-Tech.

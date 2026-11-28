@@ -61,6 +61,10 @@ The charts on `projects/project-controls-dashboard.html` are drawn by `assets/js
 2. Show money only as **% of budget**, never in BDT, so no real project values become public.
 3. Keep the "Illustrative scenario" note unless the numbers are real and approved for publication.
 
+## 5c. Update the supplier scorecard
+
+`assets/js/scorecard.js` holds the criteria and weights (`CRITERIA`) and the scores (`SUPPLIERS`, 1–5 per criterion, in the same order). The scores shown now are illustrative. If you enter your real evaluation scores, keep supplier names anonymous (Supplier 1–5), then change the "Illustrative scores" label and note in `projects/capex-equipment-sourcing.html` (or in `tools/gen_pages.py`).
+
 ## 6. After every content update
 
 - Update the `<lastmod>` date in `sitemap.xml` for the pages you changed.

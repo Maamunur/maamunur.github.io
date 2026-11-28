@@ -30,6 +30,7 @@
 | 21 | Automated accessibility scan (axe-core, WCAG 2.1 AA + best practice): 0 violations on all 6 pages | ✅ | ✅ |
 | 22 | Final content audit (28 Nov 2026): every claim checked against confirmed records | ✅ | ✅ |
 | 23 | Dashboard case study: charts render, hover/touch/keyboard tooltips work, data table view present, money shown only as % of budget | ✅ | ✅ |
+| 24 | CAPEX case study: anonymised (scan for supplier names, models and prices clean); scorecard weights, gates, reset and keyboard work | ✅ | ✅ |
 
 ## Part B — Your checks after publishing (about 10 minutes)
 
@@ -42,7 +43,7 @@ Run on a laptop browser **and** on your phone.
 | 3 | Every menu item scrolls to the right section | ☐ | ☐ |
 | 4 | Mobile menu opens and closes | — | ☐ |
 | 5 | **Download CV** downloads the correct, latest PDF | ☐ | ☐ |
-| 6 | Each of the 4 case studies opens, and "Next" and "Back" work | ☐ | ☐ |
+| 6 | Each of the 5 case studies opens, and "Next" and "Back" work | ☐ | ☐ |
 | 7 | **Email me** opens your mail app with the right address | ☐ | ☐ |
 | 8 | LinkedIn link opens your profile | ☐ | ☐ |
 | 9 | https://maamunur.github.io/anything shows the styled 404 page | ☐ | ☐ |
