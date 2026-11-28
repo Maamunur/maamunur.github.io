@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Controls &amp; CAPEX Dashboard — Case Study | Md. Mamunur Rashid, PMP</title>
+  <meta name="description" content="Case study: an Excel and Power BI project controls toolkit with earned value, CAPEX tracking and procurement analytics for greenfield plant projects.">
+  <meta name="author" content="Md. Mamunur Rashid">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="canonical" href="https://maamunur.github.io/projects/project-controls-dashboard.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Md. Mamunur Rashid, PMP">
+  <meta property="og:title" content="Project Controls &amp; CAPEX Dashboard — Case Study">
+  <meta property="og:description" content="Case study: an Excel and Power BI project controls toolkit with earned value, CAPEX tracking and procurement analytics for greenfield plant projects.">
+  <meta property="og:url" content="https://maamunur.github.io/projects/project-controls-dashboard.html">
+  <meta property="og:image" content="https://maamunur.github.io/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="Md. Mamunur Rashid — home">
+        <span class="brand-mark" aria-hidden="true">MR</span>
+        <span class="brand-name">Md. Mamunur Rashid<small>Operations &amp; Supply Chain</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#career">Career</a></li>
+          <li><a href="../index.html#achievements">Achievements</a></li>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#credentials">Credentials</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+          <li><a class="btn btn-sm" href="../assets/cv/Md_Mamunur_Rashid_CV.pdf" download>Download CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <p class="crumb"><a href="../index.html#projects">← All case studies</a></p>
+        <p class="eyebrow">Case study</p>
+        <h1 id="case-title">Project Controls &amp; CAPEX Dashboard</h1>
+        <p class="sub">One view of schedule, cost and procurement, so the project owner gets an early warning instead of a late surprise.</p>
+        <div class="case-meta"><div><span>Context</span><strong>Greenfield plant projects</strong></div><div><span>Tools</span><strong>Excel · Power BI</strong></div><div><span>Period</span><strong>2026</strong></div><div><span>Status</span><strong>Tools built · data shown is illustrative</strong></div></div>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <div class="wrap">
+        <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#problem">The problem</a></li><li><a href="#built">What was built</a></li><li><a href="#kpis">KPI architecture</a></li><li><a href="#sample">Illustrative view</a></li><li><a href="#design">Design choices</a></li></ul></nav>
+        <article class="prose">
+
+<div class="note-box"><strong>Illustrative data.</strong> The tools are real. Every number shown on this page is sample data that explains the method; no project figures are published.</div>
+
+<section id="problem"><h2>The problem</h2>
+<p>On a greenfield project, schedule, spending, procurement and approvals are tracked in different places by different people. By the time a delay or overspend shows up in one of them, it is usually already expensive. The owner needs one view that flags trouble early.</p></section>
+
+<section id="built"><h2>What was built</h2>
+<div class="table-scroll"><table class="ledger"><caption>Toolkit components</caption><thead><tr><th scope="col">Component</th><th scope="col">Scope</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Earned value tool</td><td>Excel model covering 43 work packages across 8 phases, with automatic RAG signals, four EAC forecasting methods and an exception register.</td><td><span class="status status-actual">Actual</span></td></tr><tr><td>Procurement analytics</td><td>BDT-denominated procurement analytics workbook (four sheets).</td><td><span class="status status-actual">Actual</span></td></tr><tr><td>CAPEX model</td><td>Budget vs. actual, variance, contingency and payback analysis.</td><td><span class="status status-actual">Actual</span></td></tr><tr><td>Executive dashboard</td><td>Power BI layer on top of the Excel models for the owner.</td><td><span class="status status-ongoing">Ongoing</span></td></tr></tbody></table></div></section>
+
+<section id="kpis"><h2>KPI architecture</h2>
+<p>The KPI set designed for the executive dashboard, which is still in development:</p>
+<div class="table-scroll"><table class="ledger"><caption>What the dashboard answers</caption><thead><tr><th scope="col">KPI</th><th scope="col">Question it answers</th><th scope="col">Source</th></tr></thead><tbody><tr><td>Progress</td><td>Are we where we planned to be? (planned vs. earned %)</td><td>Schedule</td></tr><tr><td>SPI and CPI</td><td>Are we on schedule and on budget? (EV ÷ PV, EV ÷ AC)</td><td>Earned value</td></tr><tr><td>EAC</td><td>What will the project cost at completion?</td><td>Earned value</td></tr><tr><td>CAPEX position</td><td>Budget, committed, paid and forecast, by category</td><td>CAPEX model</td></tr><tr><td>Procurement</td><td>Which packages are sourced, contracted, shipped or late?</td><td>Procurement</td></tr><tr><td>Risks and actions</td><td>Which open risks need an owner decision this week?</td><td>Risk register</td></tr></tbody></table></div></section>
+
+<section id="sample"><h2>Illustrative view <span class="status status-illustrative">Illustrative</span></h2>
+<p>Sample values showing how the top of the dashboard reads:</p>
+<div class="kpi-row" role="group" aria-label="Illustrative KPI values">
+  <div><span>SPI</span><strong>0.94</strong></div>
+  <div><span>CPI</span><strong>1.03</strong></div>
+  <div><span>CAPEX committed</span><strong>62%</strong></div>
+  <div><span>Open risks</span><strong>7</strong></div>
+</div>
+<p style="font-size:.85rem">Read as: slightly behind schedule, slightly under budget, most capital committed, seven risks to review. Sample data only.</p></section>
+
+<section id="design"><h2>Design choices</h2>
+<ul>
+  <li><strong>Single source of truth.</strong> Inputs are entered once on a control panel and referenced everywhere, the approach used in the S&amp;OP planning workbook, so numbers cannot disagree.</li>
+  <li><strong>Simple progress rules.</strong> Date-based planned progress and a 20/80 rule for earned progress keep reporting consistent without daily estimates.</li>
+  <li><strong>Several EAC methods side by side.</strong> Comparing forecasts shows how sensitive the final cost is to current performance.</li>
+  <li><strong>Exceptions first.</strong> The exception register brings red and amber items to the top, so the owner's review starts with decisions.</li>
+</ul>
+<p><strong>Skills used:</strong> earned value management, CAPEX control, procurement analytics, Excel modelling, Power BI.</p></section>
+
+        </article>
+      </div>
+    </div>
+
+    <div class="next-case">
+      <div class="wrap">
+        <a href="../index.html#projects">← Back to all case studies</a>
+        <a class="btn" href="sipoc-process-model.html">Next: SIPOC process model</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Md. Mamunur Rashid</span>
+      <span>Figures are from personal records. Confidential company and supplier details are withheld.</span>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
