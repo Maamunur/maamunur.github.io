@@ -53,6 +53,14 @@ Rule of thumb: never publish a number you could not prove in an interview.
 `<img src="../assets/img/projects/your-image.png" alt="Describe what the image shows" loading="lazy">`
 Remove supplier names, prices and logos from any screenshot first.
 
+## 5b. Update the dashboard case study charts
+
+The charts on `projects/project-controls-dashboard.html` are drawn by `assets/js/dashboard.js` from four small data lists at the top of that file: `MONTHS` (S-curve, % of budget), `MILESTONES` (slippage in days), `WORKSTREAMS` (% complete) and `EAC` (% of budget). The KPI tiles are plain text in the page.
+
+1. Copy the new values from your workbook into those lists, keeping the same format.
+2. Show money only as **% of budget**, never in BDT, so no real project values become public.
+3. Keep the "Illustrative scenario" note unless the numbers are real and approved for publication.
+
 ## 6. After every content update
 
 - Update the `<lastmod>` date in `sitemap.xml` for the pages you changed.

@@ -33,6 +33,7 @@ maamunur.github.io/
 ├── assets/
 │   ├── css/style.css          All styling (colours at the top)
 │   ├── js/main.js             Mobile menu, section highlight, footer year
+│   ├── js/dashboard.js        Interactive charts on the dashboard case study (illustrative data)
 │   ├── fonts/                 Inter + Source Serif 4 (self-hosted, SIL Open Font Licence)
 │   ├── img/                   Profile photo, favicon, social share image
 │   │   └── projects/          (empty) for future case-study images

@@ -29,6 +29,7 @@
 | 20 | HTML validation (html-validate, recommended rules): 0 errors on all 6 pages | ✅ | ✅ |
 | 21 | Automated accessibility scan (axe-core, WCAG 2.1 AA + best practice): 0 violations on all 6 pages | ✅ | ✅ |
 | 22 | Final content audit (28 Nov 2026): every claim checked against confirmed records | ✅ | ✅ |
+| 23 | Dashboard case study: charts render, hover/touch/keyboard tooltips work, data table view present, money shown only as % of budget | ✅ | ✅ |
 
 ## Part B — Your checks after publishing (about 10 minutes)
 
