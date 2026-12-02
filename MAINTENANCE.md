@@ -65,6 +65,12 @@ The charts on `projects/project-controls-dashboard.html` are drawn by `assets/js
 
 `assets/js/scorecard.js` holds the criteria and weights (`CRITERIA`) and the scores (`SUPPLIERS`, 1–5 per criterion, in the same order). The scores shown now are illustrative. If you enter your real evaluation scores, keep supplier names anonymous (Supplier 1–5), then change the "Illustrative scores" label and note in `projects/capex-equipment-sourcing.html` (or in `tools/gen_pages.py`).
 
+## 5d. Update the DemandIQ live demo
+
+`projects/demandiq-forecasting-tool.html` runs a live demo from `assets/js/demandiq-data.js`, a small data file exported from the DemandIQ Excel workbook (demo data only). The calculations in `assets/js/demandiq.js` mirror the workbook's Demand Planning and Inventory Planning sheets. The Excel file itself is not published on the site; visitors request it by email.
+
+To refresh the demo after changing the workbook, re-export the data file from the workbook with the same field names, then check that the demo's safety stock, reorder point and alerts match the Excel values for each SKU.
+
 ## 6. After every content update
 
 - Update the `<lastmod>` date in `sitemap.xml` for the pages you changed.
