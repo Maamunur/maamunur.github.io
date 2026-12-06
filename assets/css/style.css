@@ -677,3 +677,9 @@ section { padding-block: var(--space); }
   .hero .lead { font-size: 1.02rem; }
   .hero-actions { margin-top: 1.5rem; }
 }
+
+/* ---------- Portrait: no frame lines ---------- */
+.portrait { padding: 0; }
+.portrait img { display: block; border: 0; border-radius: 6px; }
+.portrait::after { content: none; }
+@media (max-width: 860px) { .portrait { max-width: 132px; } }
