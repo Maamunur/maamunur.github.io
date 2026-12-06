@@ -629,3 +629,38 @@ section { padding-block: var(--space); }
 
 /* Let wide tables scroll inside their box instead of widening the page. */
 .case-body .prose { min-width: 0; }
+
+/* ---------- Brand mark (refined) ---------- */
+.brand { gap: .9rem; }
+.brand-mark { width: 42px; height: 42px; border: 0; border-radius: 4px; background: linear-gradient(145deg, var(--navy-700), var(--navy-900)); color: var(--gold-300); font-size: 1.02rem; letter-spacing: .06em; box-shadow: inset 0 0 0 3px var(--navy-800), inset 0 0 0 4px var(--gold-500), 0 2px 6px rgba(11,31,58,.18); }
+.brand-name { position: relative; padding-left: .9rem; font-size: 1.12rem; letter-spacing: .005em; color: var(--navy-800); }
+.brand-name::before { content: ""; position: absolute; left: 0; top: .2rem; bottom: .2rem; width: 1px; background: var(--gold-500); }
+.brand-name small { color: var(--gold-700); font-weight: 600; font-size: .66rem; letter-spacing: .18em; margin-top: .15rem; }
+.brand:hover .brand-mark { box-shadow: inset 0 0 0 3px var(--navy-800), inset 0 0 0 4px var(--gold-300), 0 3px 10px rgba(11,31,58,.25); }
+
+/* ---------- Current section in the menu ---------- */
+.nav ul { gap: .15rem; }
+.nav a, .brand-name, .brand-name small { white-space: nowrap; }
+.nav li a:not(.btn) { display: inline-block; padding: .42rem .62rem; border-radius: 999px; font-size: .88rem; transition: background .2s ease, color .2s ease; }
+.nav li a:not(.btn):hover { background: var(--blue-100); color: var(--navy-800); }
+.nav li a[aria-current="true"]:not(.btn) { background: var(--navy-800); color: #fff; }
+.nav li:last-child { margin-left: .5rem; }
+/* Collapse to the menu button earlier, so the bar never wraps. */
+@media (max-width: 1180px) {
+  .nav-toggle { display: grid; place-items: center; }
+  .nav { position: absolute; top: 72px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); display: none; }
+  .nav.open { display: block; }
+  .nav ul { flex-direction: column; align-items: stretch; gap: .2rem; padding: .5rem 1.25rem 1.25rem; }
+  .nav li a:not(.btn) { display: block; border-radius: var(--radius); padding: .75rem .8rem; font-size: 1rem; }
+  .nav li:last-child { margin-left: 0; }
+  .nav li:last-child a { display: block; margin-top: .8rem; text-align: center; }
+}
+@media (max-width: 420px) { .brand-name small { letter-spacing: .1em; } }
+
+/* ---------- Justified body text ---------- */
+.hero .lead, .about-grid .body p, .tl-body p, .metric p, .pillar p, .project-card p,
+.principles p, .prose p, .prose li, .flow-panel p:not(.flow-where), .section-head p, .contact p {
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+}
+.badge strong .tuv, .badge small .tuv { font-weight: 700; color: var(--navy-800); letter-spacing: .02em; }
+.cred-list .by strong, .by strong { color: var(--navy-800); font-weight: 700; }
