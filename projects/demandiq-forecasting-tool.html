@@ -123,7 +123,7 @@
 
     <div class="case-body">
       <div class="wrap">
-        <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#why">Why I built it</a></li><li><a href="#inside">The Excel workbook</a></li><li><a href="#result">What the demo shows</a></li><li><a href="#design">Design choices</a></li></ul></nav>
+        <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#why">Why I built it</a></li><li><a href="#inside">The Excel workbook</a></li><li><a href="#result">What the demo shows</a></li><li><a href="#buffers">Buffers (v1.1)</a></li><li><a href="#design">Design choices</a></li></ul></nav>
         <article class="prose">
 
 <section id="why"><h2>Why I built it</h2>
@@ -148,6 +148,24 @@
 <p>The tool is also honest about its limits. One demo SKU sells only in some months, and no method forecasts it well (error above 100%), so it is flagged <strong>Low</strong> reliability rather than presented as a confident number.</p>
 <div class="note-box"><strong>Demo results.</strong> These figures come from fictional data and show how the tool works. They are not results from a real company.</div></section>
 
+<section id="buffers"><h2>Forecast to plan, buffers to execute (v1.1)</h2>
+<p>A reader suggested trying DDMRP instead of SKU forecasting. Rather than build a separate tool, version 1.1 adds DDMRP-style buffers inside DemandIQ, fed by its own outputs: average daily usage blending past and forecast demand, a variability factor taken from each SKU's backtested error (WAPE), and the same lead times. Both policies were then replayed on the same demand, lead time, minimum order and starting stock.</p>
+<div class="table-scroll"><table class="ledger"><caption>8 held-out months (Apr–Nov 2026), fictional data: directional, not proof</caption><thead><tr><th scope="col">SKU</th><th scope="col">Buffer: avg stock (units)</th><th scope="col">Buffer: fill rate</th><th scope="col">Buffer: orders</th><th scope="col">Reorder point: avg stock (units)</th><th scope="col">Reorder point: fill rate</th><th scope="col">Reorder point: orders</th></tr></thead><tbody>
+<tr><td>SKU 001</td><td>743.6</td><td>100%</td><td>17</td><td>345.2</td><td>100%</td><td>30</td></tr>
+<tr><td>SKU 002</td><td>544.1</td><td>100%</td><td>17</td><td>260.1</td><td>100%</td><td>29</td></tr>
+<tr><td>SKU 003</td><td>896.5</td><td>100%</td><td>14</td><td>392.0</td><td>99.3%</td><td>26</td></tr>
+<tr><td>SKU 004</td><td>934.3</td><td>93.8%</td><td>16</td><td>861.4</td><td>94.5%</td><td>19</td></tr>
+<tr><td>SKU 005 (intermittent)</td><td>43.2</td><td>69.6%</td><td>3</td><td>56.1</td><td>97.4%</td><td>4</td></tr>
+</tbody></table></div>
+<p>On the three steady SKUs both approaches served about 100% of demand from stock. The buffers carried about twice the stock and placed 41–46% fewer orders. Across all five SKUs, the buffers placed 67 orders against 108.</p>
+<p>The buffers did not rescue the intermittent SKU, the one no forecast method could predict. They filled 70% of its demand from stock against 97% for DemandIQ's reorder point, while holding less stock (43 vs 56 units). A few large orders against a 45-day lead time overwhelmed a thin red zone.</p>
+<ul>
+  <li><strong>Like for like.</strong> Both policies order up to a target, with the same demand, lead time, minimum order and starting stock.</li>
+  <li><strong>No look-ahead in the headline.</strong> Order visibility is 0 days; 7 days was tested only as a sensitivity.</li>
+  <li><strong>A DemandIQ adaptation.</strong> The WAPE-based variability factor is my adaptation, not standard DDMRP.</li>
+</ul>
+<div class="note-box"><strong>DDMRP-style, not DDMRP.</strong> This is DDMRP-style buffer planning, not an official or certified DDMRP tool (DDMRP is the Demand Driven Institute's methodology). Buffer results are an illustration on fictional data, not evidence of performance.</div></section>
+
 <section id="design"><h2>Design choices</h2>
 <ul>
   <li><strong>Accuracy decides, not habit.</strong> Every method is tested on months it has not seen before the forecast is trusted.</li>
@@ -155,7 +173,7 @@
   <li><strong>Transparent formulas.</strong> No macros or add-ins. Every number can be traced in the sheet.</li>
   <li><strong>Protected, not locked away.</strong> Input cells are open; formulas are protected without a password.</li>
 </ul>
-<p><strong>The Excel file:</strong> available on request for Microsoft Excel 2016 or later, or Microsoft 365. <a href="mailto:maamunur@gmail.com?subject=DemandIQ%20Excel%20file%20request">Email me</a> or message me on <a href="https://www.linkedin.com/in/mrmamunur/" rel="noopener" target="_blank">LinkedIn</a>.</p>
+<p><strong>The Excel file:</strong> available on request for Microsoft Excel 2019 or later, or Microsoft 365. <a href="mailto:maamunur@gmail.com?subject=DemandIQ%20Excel%20file%20request">Email me</a> or message me on <a href="https://www.linkedin.com/in/mrmamunur/" rel="noopener" target="_blank">LinkedIn</a>.</p>
 <p><strong>Skills used:</strong> demand planning, statistical forecasting, forecast accuracy measurement, inventory policy, Excel modelling.</p></section>
 
         </article>
