@@ -572,3 +572,60 @@ section { padding-block: var(--space); }
 .theme-sourcing .next-case { background: var(--ivory); border-top-color: var(--rule); }
 .theme-sourcing .next-case .btn { background: var(--t900); border-color: var(--t900); }
 .theme-sourcing .next-case .btn:hover { background: var(--t700); }
+
+/* ---------- Credential badges (hero) ---------- */
+.badges { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: .8rem; }
+.badge { display: flex; align-items: center; gap: .75rem; padding: .65rem 1rem .65rem .75rem; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--gold-500); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(11,31,58,.05); }
+.badge-ico { width: 30px; height: 30px; flex: none; }
+.badge-ico path { fill: var(--navy-800); }
+.badge-ico .tick { fill: none; stroke: var(--gold-300); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.badge strong { display: block; font-size: .9rem; color: var(--navy-800); line-height: 1.25; }
+.badge small { display: block; font-size: .76rem; color: var(--ink-soft); line-height: 1.4; }
+.badge small a { color: var(--gold-700); font-weight: 600; }
+
+/* ---------- Supply chain flow ---------- */
+.flow { background: var(--navy-800); color: #fff; }
+.flow .section-head p { color: var(--blue-300); }
+.flow .section-head .eyebrow { color: var(--gold-300); }
+.flow .section-head .eyebrow::before { background: var(--gold-300); }
+.flow h2 { color: #fff; }
+.flow-track { position: relative; margin-bottom: 2rem; }
+.flow-line { position: absolute; left: 10%; right: 10%; top: 27px; width: 80%; height: 4px; overflow: visible; }
+.flow-line line { stroke: var(--gold-500); stroke-width: 2; stroke-dasharray: 6 8; vector-effect: non-scaling-stroke; }
+.flow-nodes { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+.flow-node { width: 100%; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: .7rem; padding: 0 .3rem; }
+.flow-dot { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 1rem; font-weight: 600; background: var(--navy-900); color: var(--gold-300); border: 2px solid rgba(169,188,208,.45); transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.flow-label { font-size: .82rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-300); transition: color .2s ease; }
+.flow-node:hover .flow-dot { border-color: var(--gold-300); transform: translateY(-2px); }
+.flow-node[aria-selected="true"] .flow-dot { background: var(--gold-500); color: var(--navy-900); border-color: var(--gold-300); box-shadow: 0 0 0 6px rgba(176,141,87,.18); }
+.flow-node[aria-selected="true"] .flow-label { color: #fff; }
+.flow-node:focus-visible { outline: none; }
+.flow-node:focus-visible .flow-dot { outline: 2px solid #fff; outline-offset: 3px; }
+.flow-panels { max-width: 760px; margin-inline: auto; }
+.flow-panel { border: 1px solid rgba(169,188,208,.25); background: rgba(255,255,255,.04); border-radius: var(--radius); padding: 1.6rem 1.8rem; }
+.flow-panel h3 { color: #fff; font-size: 1.35rem; margin-bottom: .5rem; }
+.flow-panel p { color: #E5EBF2; font-size: .98rem; margin-bottom: .8rem; }
+.flow-panel .flow-where { margin: 0; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-300); }
+.flow-panel + .flow-panel { margin-top: 1rem; }
+@media (max-width: 640px) {
+  .flow-dot { width: 44px; height: 44px; font-size: .85rem; }
+  .flow-line { top: 21px; }
+  .flow-label { font-size: .66rem; letter-spacing: .06em; }
+  .flow-panel { padding: 1.3rem 1.2rem; }
+}
+
+/* ---------- Motion (only when JS runs and the visitor allows motion) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .flow-line line { animation: flow-dash 1.6s linear infinite; }
+  @keyframes flow-dash { to { stroke-dashoffset: -28; } }
+  .flow-panel.is-in { animation: panel-in .35s ease both; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .anim .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .anim .reveal.is-visible { opacity: 1; transform: none; }
+  .project-card { transition: border-color .15s ease, transform .2s ease, box-shadow .2s ease; }
+  .project-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(11,31,58,.08); }
+}
+@media print { .flow { background: none; color: inherit; } .flow-line { display: none; } .flow-panel[hidden] { display: block; } }
+
+/* Let wide tables scroll inside their box instead of widening the page. */
+.case-body .prose { min-width: 0; }
