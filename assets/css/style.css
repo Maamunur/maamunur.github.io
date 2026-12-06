@@ -664,3 +664,16 @@ section { padding-block: var(--space); }
 }
 .badge strong .tuv, .badge small .tuv { font-weight: 700; color: var(--navy-800); letter-spacing: .02em; }
 .cred-list .by strong, .by strong { color: var(--navy-800); font-weight: 700; }
+
+/* ---------- Phone hero: small portrait so name, role and CV button show on the first screen ---------- */
+@media (max-width: 860px) {
+  .hero { padding-top: 2.25rem; }
+  .hero .wrap { gap: 1.6rem; }
+  .portrait { max-width: 132px; }
+  .portrait img { aspect-ratio: 1 / 1; object-position: 50% 18%; }
+  .portrait::after { inset: 8px -8px -8px 8px; }
+  .hero h1 { font-size: clamp(2.1rem, 9vw, 2.6rem); }
+  .hero .role { font-size: 1.12rem; margin-bottom: 1rem; }
+  .hero .lead { font-size: 1.02rem; }
+  .hero-actions { margin-top: 1.5rem; }
+}
