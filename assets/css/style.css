@@ -683,3 +683,7 @@ section { padding-block: var(--space); }
 .portrait img { display: block; border: 0; border-radius: 6px; }
 .portrait::after { content: none; }
 @media (max-width: 860px) { .portrait { max-width: 132px; } }
+
+/* ---------- Portrait: let the photo's white background take the page colour ---------- */
+.portrait { isolation: auto; }
+.portrait img { mix-blend-mode: multiply; background: transparent; border-radius: 0; }
