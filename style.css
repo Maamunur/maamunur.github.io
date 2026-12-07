@@ -786,3 +786,9 @@ section { padding-block: var(--space); }
 .group-label { display: flex; align-items: center; gap: 1rem; margin: 3rem 0 1.4rem; font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-700); }
 .group-label::before, .group-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .projects.standalone .project-card { border-top: 3px solid var(--gold-500); }
+
+.metric-link { display: inline-block; margin-top: .4rem; font-weight: 600; font-size: .85rem; color: var(--gold-700); }
+.metric-link::after { content: " →"; }
+.status-deliverable { background: #EEF3EA; color: #2F5130; border: 1px solid #B9CDB3; }
+.status-quote { background: #fff; color: var(--navy-700); border: 1px solid var(--navy-700); }
+.ledger .status { white-space: normal; }
