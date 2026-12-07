@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DemandIQ: Demand Forecasting &amp; Inventory Planning Toolkit — Case Study | Md. Mamunur Rashid, PMP</title>
+  <meta name="description" content="DemandIQ is an Excel toolkit, with a live demo, that runs five forecasting methods, backtests each one, picks the most accurate method per SKU and turns the result into a demand plan, safety stock and reorder alerts.">
+  <meta name="author" content="Md. Mamunur Rashid">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="canonical" href="https://maamunur.github.io/projects/demandiq-forecasting-tool.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Md. Mamunur Rashid, PMP">
+  <meta property="og:title" content="DemandIQ: Demand Forecasting &amp; Inventory Planning Toolkit">
+  <meta property="og:description" content="Try it live: five forecasting methods, backtested, best method picked per SKU, with a demand plan, safety stock and reorder alerts.">
+  <meta property="og:url" content="https://maamunur.github.io/projects/demandiq-forecasting-tool.html">
+  <meta property="og:image" content="https://maamunur.github.io/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261207">
+  <link rel="stylesheet" href="../assets/css/demandiq.css?v=20261207">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="Md. Mamunur Rashid — home">
+        <span class="brand-mark" aria-hidden="true">MR</span>
+        <span class="brand-name">Md. Mamunur Rashid<small>Operations &amp; Supply Chain</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#career">Career</a></li>
+          <li><a href="../index.html#achievements">Achievements</a></li>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#credentials">Credentials</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+          <li><a class="btn btn-sm" href="../assets/cv/Md_Mamunur_Rashid_CV.pdf" download>Download CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <p class="crumb"><a href="../index.html#projects">← All case studies</a></p>
+        <p class="eyebrow">Case study · Live demo</p>
+        <h1 id="case-title">DemandIQ: Demand Forecasting &amp; Inventory Planning Toolkit</h1>
+        <p class="sub">Five forecasting methods, each backtested, the most accurate one picked for every SKU, and the result turned into a demand plan, safety stock and reorder alerts. Built in Excel; try the live demo below.</p>
+        <div class="case-meta"><div><span>Format</span><strong>Excel workbook · 7 sheets</strong></div><div><span>Methods</span><strong>Naive, Moving Average, ETS, ARIMA, SARIMA</strong></div><div><span>Year</span><strong>2026</strong></div><div><span>Status</span><strong>Live demo · demo data</strong></div></div>
+      </div>
+    </section>
+
+    <section class="dash-section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="dash-frame" id="dq-app">
+          <div class="dash-bar">
+            <h2 id="demo-title">DemandIQ — Live Demo</h2>
+            <div class="meta"><span>5 SKUs · 36 months of history</span><span>5 methods · 3-month horizon</span></div>
+          </div>
+          <p class="dash-note"><strong>Demo data.</strong> Fictional products and volumes, built to show the method. Every number below comes from the DemandIQ Excel model and recalculates as you change the controls.</p>
+          <div class="dq-controls">
+            <div><p class="dq-label" id="dq-sku-lab">Product</p><div class="dq-chips" id="dq-skus" role="group" aria-labelledby="dq-sku-lab"></div></div>
+            <div><p class="dq-label" id="dq-m-lab">Forecast method</p><div class="dq-chips" id="dq-methods" role="group" aria-labelledby="dq-m-lab"></div></div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><span class="lbl">Avg monthly demand</span><div class="val" id="dq-k-avg">–</div><div class="sub" id="dq-k-avg-sub"></div></div>
+            <div class="kpi"><span class="lbl">Demand pattern</span><div class="val" id="dq-k-class">–</div><div class="sub" id="dq-k-class-sub"></div></div>
+            <div class="kpi"><span class="lbl">Method in use</span><div class="val" id="dq-k-method">–</div><div class="sub" id="dq-k-method-sub"></div></div>
+            <div class="kpi"><span class="lbl">Next 3 months</span><div class="val" id="dq-k-total">–</div><div class="sub" id="dq-k-total-sub"></div></div>
+          </div>
+          <div class="dash-grid">
+            <div class="panel">
+              <h3>Actual demand and forecast</h3>
+              <p class="cap" id="dq-fc-cap"></p>
+              <div id="dq-chart-fc"></div>
+              <p class="dq-model">Model: <code id="dq-model"></code></p>
+            </div>
+            <div class="panel">
+              <h3>Which method was most accurate?</h3>
+              <p class="cap">Backtest error (WAPE) on 6 past forecast points, 1 to 3 months ahead. Lower is better. Click a bar to use that method.</p>
+              <div class="dq-acc" id="dq-chart-acc"></div>
+            </div>
+            <div class="panel">
+              <h3>Inventory what-if</h3>
+              <p class="cap">Change lead time, service level and stock on hand. Safety stock uses the chosen method's backtest error.</p>
+              <div class="dq-sliders">
+                <div class="dq-slider"><label for="dq-lt">Lead time <output id="dq-lt-val"></output></label><input class="dq-range" id="dq-lt" type="range" min="1" max="120" step="1"></div>
+                <div class="dq-slider"><label for="dq-sl">Service level <output id="dq-sl-val"></output></label><input class="dq-range" id="dq-sl" type="range" min="800" max="995" step="5"></div>
+                <div class="dq-slider"><label for="dq-stock">Stock on hand <output id="dq-stock-val"></output></label><input class="dq-range" id="dq-stock" type="range" min="0" max="1000" step="1"></div>
+              </div>
+              <div class="dq-out">
+                <div><span>Safety stock</span><strong id="dq-ss">–</strong></div>
+                <div><span>Reorder point</span><strong id="dq-rop">–</strong></div>
+                <div><span>Months of cover</span><strong id="dq-cover">–</strong></div>
+                <div><span>Status</span><span class="rag" id="dq-alert">–</span></div>
+              </div>
+              <div id="dq-chart-inv"></div>
+              <div class="dq-legend" aria-hidden="true"><span><b style="background:#4F6D8C"></b>Projected stock</span><span><b style="background:#D98C7F"></b>At or below reorder point</span><span><i style="border-color:#A23B2A"></i>Reorder point</span><span><i style="border-color:#B08D57;border-top-style:dotted"></i>Safety stock</span></div>
+              <button type="button" class="dq-reset" id="dq-inv-reset">Reset to demo values</button>
+            </div>
+            <div class="panel">
+              <h3>3-month demand plan and scenarios</h3>
+              <p class="cap">Base plan from the chosen method, with low and high scenarios you set.</p>
+              <div class="dq-sliders">
+                <div class="dq-slider"><label for="dq-low">Low scenario <output id="dq-low-val"></output></label><input class="dq-range" id="dq-low" type="range" min="-30" max="0" step="1"></div>
+                <div class="dq-slider"><label for="dq-high">High scenario <output id="dq-high-val"></output></label><input class="dq-range" id="dq-high" type="range" min="0" max="30" step="1"></div>
+              </div>
+              <table class="dq-plan"><caption class="sr-only">Demand plan by month and scenario, units</caption><thead><tr><th scope="col">Month</th><th scope="col">Low</th><th scope="col">Base</th><th scope="col">High</th></tr></thead><tbody id="dq-plan"></tbody></table>
+            </div>
+          </div>
+          <p class="sr-only" aria-live="polite" id="dq-live"></p>
+          <div class="dash-foot"><span>Calculations mirror DemandIQ v1.0 (Excel, 7 linked sheets, no macros)</span><span class="dq-request"><a class="btn btn-sm" href="mailto:maamunur@gmail.com?subject=DemandIQ%20Excel%20file%20request">Request the Excel file</a></span></div>
+        </div>
+        <noscript><p class="dash-note">The live demo needs JavaScript. A screenshot of the Excel dashboard is shown further down this page.</p></noscript>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <div class="wrap">
+        <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#why">Why I built it</a></li><li><a href="#inside">The Excel workbook</a></li><li><a href="#result">What the demo shows</a></li><li><a href="#buffers">Buffers (v1.1)</a></li><li><a href="#design">Design choices</a></li></ul></nav>
+        <article class="prose">
+
+<section id="why"><h2>Why I built it</h2>
+<p>One forecasting method applied to every product rarely fits. Some SKUs are steady, some are seasonal and some sell only now and then. DemandIQ tests several methods on each SKU's own history, lets the backtest decide which one to trust, and carries that forecast straight into the inventory decision.</p></section>
+
+<section id="inside"><h2>The Excel workbook</h2>
+<p>The demo above runs on numbers exported from the workbook. The workbook itself opens on an executive dashboard:</p>
+<img class="dq-shot" src="../assets/img/projects/demandiq-dashboard.webp" width="1600" height="1180" alt="DemandIQ Excel dashboard: KPI cards, actual versus forecast demand chart, three-month forecast by method, SKU-wise actual versus forecast, a method comparison table and a SKU summary with inventory alerts." loading="lazy">
+<p class="dq-shot-cap">The DemandIQ Excel dashboard, with demo data.</p>
+<div class="table-scroll"><table class="ledger"><caption>Workbook sheets</caption><thead><tr><th scope="col">Sheet</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>Dashboard</td><td>Headline KPIs, three charts, method comparison and a SKU summary with inventory alerts.</td></tr>
+<tr><td>Data Input</td><td>Monthly demand for up to 5 SKUs and 60 months, with 10 automatic data-quality checks.</td></tr>
+<tr><td>Demand Analysis</td><td>Trend, variability, seasonality and demand class (smooth, intermittent and so on) for each SKU.</td></tr>
+<tr><td>Forecast Engine</td><td>Five methods per SKU, with the best method selected automatically and a manual override.</td></tr>
+<tr><td>Model Evaluation</td><td>Rolling-origin backtest with WAPE, MAE, bias and RMSE, plus a reliability flag for each SKU.</td></tr>
+<tr><td>Demand Planning</td><td>3-month base plan with editable low and high scenarios.</td></tr>
+<tr><td>Inventory Planning</td><td>Safety stock, reorder point, projected stock and reorder alerts from lead time and service level.</td></tr>
+</tbody></table></div></section>
+
+<section id="result"><h2>What the demo shows</h2>
+<p>On the demo data, picking the best method for each SKU gives a pooled error (WAPE) of 10.2%. The best single method applied to every SKU, SARIMA, gives 10.9%, and a naive forecast gives 27.3%. The selected method differs by SKU: SARIMA for two, ETS for two and ARIMA for one.</p>
+<p>The tool is also honest about its limits. One demo SKU sells only in some months, and no method forecasts it well (error above 100%), so it is flagged <strong>Low</strong> reliability rather than presented as a confident number.</p>
+<div class="note-box"><strong>Demo results.</strong> These figures come from fictional data and show how the tool works. They are not results from a real company.</div></section>
+
+<section id="buffers"><h2>Forecast to plan, buffers to execute (v1.1)</h2>
+<p>A reader suggested trying DDMRP instead of SKU forecasting. Rather than build a separate tool, version 1.1 adds DDMRP-style buffers inside DemandIQ, fed by its own outputs: average daily usage blending past and forecast demand, a variability factor taken from each SKU's backtested error (WAPE), and the same lead times. Both policies were then replayed on the same demand, lead time, minimum order and starting stock.</p>
+<div class="table-scroll"><table class="ledger"><caption>8 held-out months (Apr–Nov 2026), fictional data: directional, not proof</caption><thead><tr><th scope="col">SKU</th><th scope="col">Buffer: avg stock (units)</th><th scope="col">Buffer: fill rate</th><th scope="col">Buffer: orders</th><th scope="col">Reorder point: avg stock (units)</th><th scope="col">Reorder point: fill rate</th><th scope="col">Reorder point: orders</th></tr></thead><tbody>
+<tr><td>SKU 001</td><td>743.6</td><td>100%</td><td>17</td><td>345.2</td><td>100%</td><td>30</td></tr>
+<tr><td>SKU 002</td><td>544.1</td><td>100%</td><td>17</td><td>260.1</td><td>100%</td><td>29</td></tr>
+<tr><td>SKU 003</td><td>896.5</td><td>100%</td><td>14</td><td>392.0</td><td>99.3%</td><td>26</td></tr>
+<tr><td>SKU 004</td><td>934.3</td><td>93.8%</td><td>16</td><td>861.4</td><td>94.5%</td><td>19</td></tr>
+<tr><td>SKU 005 (intermittent)</td><td>43.2</td><td>69.6%</td><td>3</td><td>56.1</td><td>97.4%</td><td>4</td></tr>
+</tbody></table></div>
+<p>On the three steady SKUs both approaches served about 100% of demand from stock. The buffers carried about twice the stock and placed 41–46% fewer orders. Across all five SKUs, the buffers placed 67 orders against 108.</p>
+<p>The buffers did not rescue the intermittent SKU, the one no forecast method could predict. They filled 70% of its demand from stock against 97% for DemandIQ's reorder point, while holding less stock (43 vs 56 units). A few large orders against a 45-day lead time overwhelmed a thin red zone.</p>
+<ul>
+  <li><strong>Like for like.</strong> Both policies order up to a target, with the same demand, lead time, minimum order and starting stock.</li>
+  <li><strong>No look-ahead in the headline.</strong> Order visibility is 0 days; 7 days was tested only as a sensitivity.</li>
+  <li><strong>A DemandIQ adaptation.</strong> The WAPE-based variability factor is my adaptation, not standard DDMRP.</li>
+</ul>
+<div class="note-box"><strong>DDMRP-style, not DDMRP.</strong> This is DDMRP-style buffer planning, not an official or certified DDMRP tool (DDMRP is the Demand Driven Institute's methodology). Buffer results are an illustration on fictional data, not evidence of performance.</div></section>
+
+<section id="design"><h2>Design choices</h2>
+<ul>
+  <li><strong>Accuracy decides, not habit.</strong> Every method is tested on months it has not seen before the forecast is trusted.</li>
+  <li><strong>One chain from forecast to stock.</strong> The selected forecast and its backtest error feed safety stock and the reorder point directly.</li>
+  <li><strong>Transparent formulas.</strong> No macros or add-ins. Every number can be traced in the sheet.</li>
+  <li><strong>Protected, not locked away.</strong> Input cells are open; formulas are protected without a password.</li>
+</ul>
+<p><strong>The Excel file:</strong> available on request for Microsoft Excel 2019 or later, or Microsoft 365. <a href="mailto:maamunur@gmail.com?subject=DemandIQ%20Excel%20file%20request">Email me</a> or message me on <a href="https://www.linkedin.com/in/mrmamunur/" rel="noopener" target="_blank">LinkedIn</a>.</p>
+<p><strong>Skills used:</strong> demand planning, statistical forecasting, forecast accuracy measurement, inventory policy, Excel modelling.</p></section>
+
+        </article>
+      </div>
+    </div>
+
+    <div class="next-case">
+      <div class="wrap">
+        <a href="../index.html#projects">← Back to all case studies</a>
+        <a class="btn" href="greenfield-concrete-plant.html">Next: Concrete plant case study</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Md. Mamunur Rashid</span>
+      <span>Figures are from personal records. Confidential company and supplier details are withheld.</span>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js?v=20261207" defer></script>
+  <script src="../assets/js/demandiq-data.js" defer></script>
+  <script src="../assets/js/demandiq.js?v=20261207" defer></script>
+</body>
+</html>
