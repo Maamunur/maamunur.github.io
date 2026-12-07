@@ -687,3 +687,20 @@ section { padding-block: var(--space); }
 /* ---------- Portrait: let the photo's white background take the page colour ---------- */
 .portrait { isolation: auto; }
 .portrait img { mix-blend-mode: multiply; background: transparent; border-radius: 0; }
+
+/* ---------- Flagship project with its deep dives ---------- */
+.flagship { border: 1px solid var(--line); border-top: 3px solid var(--gold-500); background: #fff; padding: clamp(1.2rem, 3vw, 2rem); margin-bottom: 1.5rem; }
+.flagship .flagship-main { border: 0; padding: .4rem .2rem 1.4rem; background: transparent; }
+.flagship .flagship-main:hover { transform: none; box-shadow: none; }
+.flagship .flagship-main h3 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); }
+.flagship-label, .deep-links .eyebrow { font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-700); margin: 0 0 .9rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.deep-links .eyebrow { border-top: 0; padding-top: 0; }
+.deep-dives { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.project-card.deep { padding: 1.4rem; background: var(--paper-2); }
+.project-card.deep .top { margin-bottom: .9rem; flex-direction: column; gap: .5rem; }
+.project-card.deep h3 { font-size: 1.12rem; }
+.project-card.deep p { font-size: .9rem; }
+.deep-links { border-top: 1px solid var(--line); padding-block: 3rem; }
+.deep-links h2 { margin-bottom: 1.4rem; }
+.crumb-sep { margin: 0 .6rem; color: var(--blue-300); }
+@media (max-width: 900px) { .deep-dives { grid-template-columns: 1fr; } }
