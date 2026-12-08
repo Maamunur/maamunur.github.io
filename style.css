@@ -792,3 +792,8 @@ section { padding-block: var(--space); }
 .status-deliverable { background: #EEF3EA; color: #2F5130; border: 1px solid #B9CDB3; }
 .status-quote { background: #fff; color: var(--navy-700); border: 1px solid var(--navy-700); }
 .ledger .status { white-space: normal; }
+@media (min-width: 901px) { .metric-wide { grid-column: span 2; } }
+@media (max-width: 480px) { .brand-name small { font-size: .56rem; letter-spacing: .08em; } }
+@media (max-width: 360px) { .brand-name small { display: none; } }
+.projects > .project-card, .flagship > * { min-width: 0; } .rail-compact { overflow: hidden; }
+.metric .meta, .project-card .top { flex-wrap: wrap; gap: .4rem; }
