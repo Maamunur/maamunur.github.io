@@ -1,1352 +1,479 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MRP Tool: live demo (demo data)</title>
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://maamunur.github.io/mrp-demo/">
-<meta name="description" content="Interactive demo of a multi-level MRP tool: BOM explosion, netting, lot sizing, exceptions and PR / PO creation. Fictional demo data.">
-<style>
-@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(../assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Source Serif 4";font-weight:400;font-display:swap;src:url(../assets/fonts/source-serif-4-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Source Serif 4";font-weight:600;font-display:swap;src:url(../assets/fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
-.backlinks{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;margin:0 0 12px}
-.backlinks a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
-.backlinks a:hover{border-bottom-color:var(--gold)}
-:root{--ink:#13233f;--muted:#55607a;--gold:#8a6a2f;--line:#e3e7ee;--bg:#f4f6f9;--pill:#eef1f6;
-  --red:#fde8e8;--redt:#a11b1b;--amb:#fff3d6;--ambt:#8a5a00;--blu:#e6effc;--blut:#1d4f91;--grn:#e5f4ea;--grnt:#1f6b3a;--inp:#fffbea}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-.serif{font-family:"Source Serif 4",Georgia,serif}
-header{background:#fff;border-bottom:1px solid var(--line);padding:22px clamp(16px,4vw,40px) 16px}
-.eyebrow{color:var(--gold);font-family:"Source Serif 4",Georgia,serif;font-size:17px;margin:0}
-.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.badge{background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:3px}
-.badge::before{content:"●";margin-right:7px;font-size:9px;vertical-align:2px}
-h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,3.2vw,32px);margin:8px 0 6px;line-height:1.2}
-.lede{color:var(--muted);margin:0;max-width:85ch}
-.disclaimer{margin-top:10px;font-size:13px;color:var(--muted);background:var(--pill);display:inline-block;padding:6px 10px;border-radius:4px}
-.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px clamp(16px,4vw,40px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-button,.btn{font:inherit;font-weight:600;border:1px solid var(--ink);background:#fff;color:var(--ink);padding:7px 14px;border-radius:5px;cursor:pointer}
-button.primary{background:var(--ink);color:#fff}
-button:hover{filter:brightness(.95)}
-button:disabled{opacity:.45;cursor:default}
-.status{margin-left:auto;font-size:13.5px;color:var(--muted)}
-.status b.stale{color:var(--redt)}
-.status b.ok{color:var(--grnt)}
-nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:12px clamp(16px,4vw,40px) 0;border-bottom:1px solid var(--line);background:var(--bg)}
-nav.tabs button{border:none;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 12px;white-space:nowrap;color:var(--muted)}
-nav.tabs button.on{color:var(--ink);border-bottom-color:var(--gold)}
-main{padding:18px clamp(16px,4vw,40px) 40px}
-section.tab{display:none}section.tab.on{display:block}
-h2{font-family:"Source Serif 4",Georgia,serif;font-size:22px;margin:4px 0 6px}
-h3{font-size:16px;margin:22px 0 8px}
-p.note{color:var(--muted);font-size:13.5px;margin:2px 0 12px;max-width:100ch}
-.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 6px}
-.tile{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px}
-.tile .k{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
-.tile .v{font-size:28px;font-weight:700;font-family:"Source Serif 4",Georgia,serif}
-.tile .s{font-size:12px;color:var(--muted)}
-.tile.red{border-left:4px solid var(--redt)}.tile.amb{border-left:4px solid #d99a00}.tile.blu{border-left:4px solid var(--blut)}
-.scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
-table{border-collapse:collapse;width:100%;font-size:13.5px}
-th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{background:#f7f8fb;font-size:12px;color:var(--muted);font-weight:700;position:sticky;top:0}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-td.wrap{white-space:normal;min-width:320px}
-tr.click{cursor:pointer}tr.click:hover td{background:#f7f9fc}
-input,select{font:inherit;font-size:13.5px;padding:3px 6px;border:1px solid #cfd5e0;border-radius:4px;background:var(--inp);color:#1d3f91}
-input[type=number]{width:84px;text-align:right}
-input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink)}
-.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
-.p1,.p2{background:var(--red);color:var(--redt)}.p3{background:var(--amb);color:var(--ambt)}.p4,.p5{background:var(--blu);color:var(--blut)}.p9{background:var(--grn);color:var(--grnt)}
-td.cr{background:var(--red);color:var(--redt);font-weight:700}td.ca{background:var(--amb);color:var(--ambt);font-weight:700}td.cn{color:var(--redt)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
-.tree ul{list-style:none;margin:0;padding-left:20px;border-left:1px dashed #cfd5e0}
-.tree>ul{border:none;padding-left:0}
-.tree li{margin:3px 0}
-.tree .code{font-weight:700}
-.tree .q{color:var(--muted);font-size:12.5px}
-.chip{display:inline-block;font-size:11px;padding:1px 6px;border-radius:3px;background:var(--pill);margin-left:6px}
-.toast{position:fixed;right:18px;bottom:18px;max-width:420px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.2);font-size:14px;white-space:pre-line;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:20}
-.toast.on{opacity:1;transform:none}
-.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;margin:4px 0 14px}
-.flow span{background:#fff;border:1px solid var(--line);border-radius:4px;padding:4px 10px}
-.settings{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:13.5px}
-@media(min-width:1000px){.grid2.dash{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
-@media(max-width:700px){.bar{position:static}}
-footer{color:var(--muted);font-size:12.5px;padding:0 clamp(16px,4vw,40px) 30px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Md. Mamunur Rashid, PMP — Procurement &amp; Strategic Sourcing</title>
+  <meta name="description" content="Procurement and supply chain professional in Dhaka: strategic sourcing, CAPEX equipment procurement and greenfield plant setup, with 10+ years in Bangladeshi manufacturing and retail. PMP® and Lean Six Sigma Black Belt.">
+  <meta name="author" content="Md. Mamunur Rashid">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="canonical" href="https://maamunur.github.io/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Md. Mamunur Rashid, PMP">
+  <meta property="og:title" content="Md. Mamunur Rashid, PMP — Procurement & Strategic Sourcing">
+  <meta property="og:description" content="Procurement and strategic sourcing: CAPEX equipment sourcing, category sourcing and greenfield plant setup across 10+ years in Bangladeshi manufacturing and retail.">
+  <meta property="og:url" content="https://maamunur.github.io/">
+  <meta property="og:image" content="https://maamunur.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Md. Mamunur Rashid, PMP — Procurement & Strategic Sourcing">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261208-2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Md. Mamunur Rashid",
+    "honorificSuffix": "PMP",
+    "jobTitle": "Operations Manager",
+    "worksFor": { "@type": "Organization", "name": "Mirsaige Limited" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "International University of Business Agriculture and Technology (IUBAT)" },
+      { "@type": "Organization", "name": "International Supply Chain Education Alliance (ISCEA)" }
+    ],
+    "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Project Management Professional (PMP)", "recognizedBy": {"@type": "Organization", "name": "Project Management Institute"}}, {"@type": "EducationalOccupationalCredential", "name": "Lean Six Sigma Black Belt", "recognizedBy": {"@type": "Organization", "name": "TÜV SÜD"}}],
+    "knowsAbout": ["Supply Chain Management", "Strategic Sourcing", "Procurement", "Inventory Management", "Greenfield Plant Setup", "CAPEX", "Lean Six Sigma"],
+    "url": "https://maamunur.github.io/",
+    "sameAs": ["https://www.linkedin.com/in/mrmamunur"]
+  }
+  </script>
 </head>
 <body>
-<header>
-  <nav class="backlinks" aria-label="Portfolio"><a href="../index.html#projects">← Md. Mamunur Rashid · Portfolio</a><a href="../projects/mrp-planning-tool.html">About this tool (case study)</a><a href="../projects/demandiq-forecasting-tool.html">DemandIQ demo</a></nav>
-  <div class="toprow"><p class="eyebrow">Supply Planning Toolkit · Self-built planning tools</p><span class="badge">Live demo · Demo data</span></div>
-  <h1>MRP Tool: multi-level material requirements planning</h1>
-  <p class="lede">The browser version of my Excel MRP Tool. It takes the demand plan from DemandIQ, explodes a 4-level bill of materials, nets stock and open orders, sizes lots, offsets lead times and tells the planner what to release, expedite or push out. Change any cream input, click <b>Run MRP</b>, then turn planned orders into PRs, POs and work orders.</p>
-  <span class="disclaimer">All data is fictional demo data. A learning and portfolio project, not ERP software. Nothing you change here is saved or sent anywhere.</span>
-</header>
+  <a class="skip" href="#main">Skip to content</a>
 
-<div class="bar">
-  <button class="primary" id="bRun">▶ Run MRP</button>
-  <button id="bSel">Select due orders</button>
-  <button id="bCreate">Create PR / PO</button>
-  <button id="bConvert">Convert PR to PO</button>
-  <button id="bReset" title="Restore the original demo data">Reset demo</button>
-  <span class="status" id="status"></span>
-</div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Md. Mamunur Rashid — home">
+        <span class="brand-mark" aria-hidden="true">MR</span>
+        <span class="brand-name">Md. Mamunur Rashid<small>Procurement &middot; Sourcing &middot; Supply Chain</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#career">Career</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#approach">How I Work</a></li>
+          <li><a href="#credentials">Credentials</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="btn btn-sm" href="assets/cv/Md_Mamunur_Rashid_CV.pdf" download>Download CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-<nav class="tabs" id="tabs"></nav>
-<main>
-<section class="tab" data-tab="Dashboard">
-  <div class="flow"><span>DemandIQ demand plan</span>→<span>MPS</span>→<span>BOM explosion</span>→<span>Gross-to-net</span>→<span>Lot sizing + lead-time offset</span>→<span>Exceptions</span>→<span>PR / PO / WO</span></div>
-  <div class="tiles" id="tiles"></div>
-  <div class="grid2 dash">
-    <div><h3>End items (MPS)</h3><p class="note">Untick an end item to remove its demand, and its components' dependent demand, from the next run.</p><div class="scroll"><table id="tEnd"></table></div></div>
-    <div><h3>Planned order releases by week</h3><p class="note">Number of orders. PD = past due: should already have been released.</p><div class="scroll"><table id="tWeeks"></table></div></div>
-  </div>
-  <h3>Settings</h3>
-  <div class="card settings">
-    <label>Plan start: <b id="psLbl"></b> (week 1, Monday)</label>
-    <label>Document type for Buy items <select id="sBuy"><option>PR</option><option>PO</option></select></label>
-    <label>Add created POs / WOs to Open Orders <select id="sFirm"><option>Yes</option><option>No</option></select></label>
-    <label>Excess threshold (weeks of demand) <input type="number" id="sExc" min="1" max="52" style="width:60px"></label>
-  </div>
-</section>
+  <main id="main">
 
-<section class="tab" data-tab="Demand and MPS">
-  <h2>Demand and MPS</h2>
-  <p class="note">Monthly demand plan from DemandIQ (cream cells, editable), spread to weeks by calendar days. Inside the demand time fence (first 2 weeks) the MPS uses booked orders only; after it, the larger of forecast and booked orders.</p>
-  <div class="scroll"><table id="tPlan"></table></div>
-  <h3>MPS demand by week (last run)</h3>
-  <div class="scroll"><table id="tMps"></table></div>
-</section>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Strategic Sourcing · CAPEX Procurement · Supply Chain · Greenfield Projects</p>
+          <h1 id="hero-title">Md. Mamunur Rashid, PMP</h1>
+          <p class="role">Strategic sourcing and procurement, manufacturing operations and greenfield plant setup, currently Operations Manager</p>
+          <p class="lead">More than ten years across Bangladeshi manufacturing and retail supply chains. Today I lead CAPEX procurement and plant setup for two greenfield manufacturing projects.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#projects">View case studies</a>
+            <a class="btn btn-ghost" href="assets/cv/Md_Mamunur_Rashid_CV.pdf" download>Download CV (PDF)</a>
+          </div>
+          <ul class="badges" aria-label="Key credentials">
+            <li class="badge"><svg class="badge-ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 9v10c0 9-6.4 15.6-15 18C11.4 34.6 5 28 5 19V9z"/><path class="tick" d="m13 20 5 5 9-10"/></svg><span><strong>PMP®</strong><small><b class="tuv">PMI</b> · 2025–2028 · <a href="https://www.credly.com/badges/a9012280-84a2-4a22-a399-943b7df1a7fe" rel="noopener" target="_blank">Verify<span class="visually-hidden"> PMP badge on Credly (opens in a new tab)</span></a></small></span></li>
+            <li class="badge"><svg class="badge-ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 9v10c0 9-6.4 15.6-15 18C11.4 34.6 5 28 5 19V9z"/><path class="tick" d="m13 20 5 5 9-10"/></svg><span><strong>Lean Six Sigma Black Belt</strong><small><b class="tuv">TÜV SÜD</b> · 2026 · <a href="https://portal.itscredible.com/qr/867227456347" rel="noopener" target="_blank">Verify<span class="visually-hidden"> Black Belt certificate (opens in a new tab)</span></a></small></span></li>
+          </ul>
+        </div>
+        <figure class="portrait">
+          <!-- Photo: assets/img/profile-hero.jpg (4:5, 800×1000 px, background cleaned to pure white so it blends with the page). -->
+          <img src="assets/img/profile-hero.jpg" alt="Portrait of Md. Mamunur Rashid" width="800" height="1000">
+        </figure>
+      </div>
+      <div class="wrap facts-wrap">
+        <div class="facts" role="list">
+          <div class="fact" role="listitem"><strong data-count="10" data-suffix="+ yrs">10+ yrs</strong><span>Manufacturing operations &amp; supply chain</span></div>
+          <div class="fact" role="listitem"><strong data-count="660" data-prefix="BDT " data-suffix="M">BDT 660M</strong><span>Combined budget of the 2 greenfield plants I lead sourcing for</span></div>
+          <div class="fact" role="listitem"><strong data-count="65" data-suffix="%+">65%+</strong><span>OEE, up from about 45%, AAA High-Tech</span></div>
+          <div class="fact" role="listitem"><strong data-count="600" data-prefix="~">~600</strong><span>SKUs across 4 retail categories, One Direction (est.)</span></div>
+        </div>
+      </div>
+    </section>
 
-<section class="tab" data-tab="Item Master">
-  <h2>Item Master</h2>
-  <p class="note">31 items. Lot rules: LFL = lot-for-lot, FOQ = fixed order quantity (multiples of the lot), MOQ = minimum order quantity, POQ = period order quantity (covers N weeks). Order multiple rounds every order up.</p>
-  <div class="scroll"><table id="tItems"></table></div>
-</section>
+    <!-- ============ SUPPLY CHAIN FLOW ============ -->
+    <section class="flow" aria-labelledby="flow-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Where I add value</p>
+          <h2 id="flow-title">Across the chain, from an empty site to a running line</h2>
+          <p>Select a stage to see the work and the results behind it.</p>
+        </div>
+        <div class="flow-track">
+          <svg class="flow-line" viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="2" x2="1000" y2="2"/></svg>
+          <ul class="flow-nodes" role="tablist" aria-label="Supply chain stages">
+            <li role="none"><button class="flow-node" type="button" role="tab" id="flow-tab-setup" aria-controls="flow-panel-setup" aria-selected="true"><span class="flow-dot" aria-hidden="true">01</span><span class="flow-label">Set up</span></button></li>
+            <li role="none"><button class="flow-node" type="button" role="tab" id="flow-tab-source" aria-controls="flow-panel-source" aria-selected="false"><span class="flow-dot" aria-hidden="true">02</span><span class="flow-label">Source</span></button></li>
+            <li role="none"><button class="flow-node" type="button" role="tab" id="flow-tab-procure" aria-controls="flow-panel-procure" aria-selected="false"><span class="flow-dot" aria-hidden="true">03</span><span class="flow-label">Procure</span></button></li>
+            <li role="none"><button class="flow-node" type="button" role="tab" id="flow-tab-plan" aria-controls="flow-panel-plan" aria-selected="false"><span class="flow-dot" aria-hidden="true">04</span><span class="flow-label">Plan</span></button></li>
+            <li role="none"><button class="flow-node" type="button" role="tab" id="flow-tab-make" aria-controls="flow-panel-make" aria-selected="false"><span class="flow-dot" aria-hidden="true">05</span><span class="flow-label">Make</span></button></li>
+          </ul>
+        </div>
+        <div class="flow-panels">
+          <div class="flow-panel" role="tabpanel" id="flow-panel-setup" aria-labelledby="flow-tab-setup"><h3>Greenfield plant setup</h3><p>Company formation, licensing, environmental clearance and factory layout for two new plants.</p><p class="flow-where">Mirsaige</p></div>
+          <div class="flow-panel" role="tabpanel" id="flow-panel-source" aria-labelledby="flow-tab-source"><h3>Strategic &amp; CAPEX sourcing</h3><p>Five equipment suppliers in China evaluated; four retail categories mapped and sourced.</p><p class="flow-where">Mirsaige · One Direction</p></div>
+          <div class="flow-panel" role="tabpanel" id="flow-panel-procure" aria-labelledby="flow-tab-procure"><h3>Procure-to-pay &amp; governance</h3><p>SKU-level costing, supplier agreements and approval workflows through to purchase order.</p><p class="flow-where">One Direction · Mirsaige</p></div>
+          <div class="flow-panel" role="tabpanel" id="flow-panel-plan" aria-labelledby="flow-tab-plan"><h3>Demand &amp; inventory planning</h3><p>Forecast-, MRP- and min-max-based planning that cut overstock of imported materials by 15%.</p><p class="flow-where">AAA · Navana</p></div>
+          <div class="flow-panel" role="tabpanel" id="flow-panel-make" aria-labelledby="flow-tab-make"><h3>Manufacturing operations</h3><p>OEE raised from about 45% to over 65%; plant efficiency up 10%.</p><p class="flow-where">AAA · Navana</p></div>
+        </div>
+      </div>
+    </section>
 
-<section class="tab" data-tab="BOM">
-  <h2>Bill of materials</h2>
-  <p class="note">Single-level parent / child lines, shown as trees. Scrap is yield-based: effective qty per = qty ÷ (1 − scrap %). LLC = low-level code: an item is planned at the lowest level where it appears, so a shared component is netted once.</p>
-  <div class="grid2" id="bomTrees"></div>
-</section>
+    <!-- ============ ABOUT ============ -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="body">
+          <p class="eyebrow">About</p>
+          <h2 id="about-title" class="visually-hidden">About</h2>
+          <p class="about-lead">I connect what happens on the shop floor with what the business needs from its suppliers, its inventory and its capital.</p>
+          <p>A mechanical engineer by training, I have moved from production planning to factory operations, category sourcing and now greenfield plant setup. My focus is supply chain and procurement leadership in manufacturing.</p>
+        </div>
+        <ul class="profile-list" aria-label="Profile summary">
+          <li><span>Based in</span><span>Dhaka, Bangladesh</span></li>
+          <li><span>Current role</span><span>Operations Manager, Mirsaige Limited</span></li>
+          <li><span>Degree</span><span>B.Sc. in Mechanical Engineering, IUBAT</span></li>
+          <li><span>Specialism</span><span>PGD in Supply Chain Management, ISCEA</span></li>
+          <li><span>Credentials</span><span>PMP® · Lean Six Sigma Black Belt (TÜV SÜD)</span></li>
+          <li><span>Languages</span><span>Bangla (native) · English (professional)</span></li>
+        </ul>
+      </div>
+    </section>
 
-<section class="tab" data-tab="Open Orders">
-  <h2>Open Orders</h2>
-  <p class="note">Released purchase and work orders (scheduled receipts). Due dates are editable: move one and run MRP again to see the effect. Work orders keep their components planned until "Components issued?" is Yes.</p>
-  <div class="scroll"><table id="tOO"></table></div>
-</section>
+    <!-- ============ CAREER ============ -->
+    <section id="career" class="section-alt" aria-labelledby="career-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Career</p>
+          <h2 id="career-title">From the shop floor to greenfield plant setup</h2>
+          <p>Five employers, from a pump-factory internship to greenfield plant setup.</p>
+        </div>
+        <ol class="timeline">
+          <li class="tl-item current">
+            <div class="tl-date">Aug 2025 – Present</div>
+            <div class="tl-body">
+              <h3>Operations Manager</h3>
+              <p class="tl-org">Mirsaige Limited · Dhaka</p>
+              <p>Lead CAPEX procurement and plant setup for two greenfield plants (concrete bricks and blocks; freeze-dried food), plus business cases for new opportunities. Report to the owner; lead engineering, finance, legal and contractor workstreams.</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-date">Nov 2023 – Aug 2025</div>
+            <div class="tl-body">
+              <h3>Deputy Manager, Supply Chain</h3>
+              <p class="tl-org">One Direction Companies Ltd. · Dhaka</p>
+              <p>Owned sourcing and costing for four retail categories of a new multi-category store, from market research to supplier agreements and purchase orders. Built the SCM team&rsquo;s procurement control dashboard.</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-date">Jul 2020 – Oct 2023</div>
+            <div class="tl-body">
+              <h3>AAA High-Tech Industries Ltd.</h3>
+              <ul class="tl-roles">
+                <li><strong>Assistant Manager, Manufacturing &amp; Supply Chain</strong> · Jan 2022 – Oct 2023</li>
+                <li><strong>Senior Executive, Operations</strong> · Jul 2020 – Dec 2021</li>
+              </ul>
+              <p>Material planning and procurement through production scale-up, with gains in OEE and inventory.</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-date">Jun 2016 – Jun 2020</div>
+            <div class="tl-body">
+              <h3>Navana Furniture Limited</h3>
+              <ul class="tl-roles">
+                <li><strong>Executive, Planning</strong> · Jul 2018 – Jun 2020</li>
+                <li><strong>Assistant Executive, Planning</strong> · Jun 2016 – Jun 2018</li>
+              </ul>
+              <p>Production and capacity planning, BOM standardisation and plant layouts.</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-date">Sep 2014 – Nov 2014</div>
+            <div class="tl-body">
+              <h3>Graduate Engineering Trainee <span class="status status-ongoing" style="vertical-align: middle; margin-left: .4rem;">Internship</span></h3>
+              <p class="tl-org">Milnars Pumps Ltd. · Dhaka</p>
+              <p>Rotation from foundry and machining to assembly and testing.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-<section class="tab" data-tab="MRP Records">
-  <h2>MRP Records</h2>
-  <p class="note">Classic MRP grid. Red: planned release already past due. Amber: release this week. Pick an item, or click any item elsewhere in the demo.</p>
-  <p><select id="recItem"></select> <span id="recInfo" class="note"></span></p>
-  <div class="scroll"><table id="tRec"></table></div>
-  <p class="note" id="recWhere"></p>
-</section>
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section id="achievements" aria-labelledby="ach-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Achievements</p>
+          <h2 id="ach-title">Results, attributed to the employer where they happened</h2>
+          <p>Each figure is labelled as an actual result or a completed deliverable. Detail is in the case studies.</p>
+        </div>
+        <div class="legend" role="group" aria-label="How to read the status labels">
+          <div><span class="status status-actual">Actual</span> Achieved operating or commercial result</div>
+          <div><span class="status status-deliverable">Deliverable</span> Completed piece of work, not a financial result</div>
+        </div>
+        <div class="metrics">
+          <article class="metric">
+            <div class="num">~20%</div>
+            <p>Negotiated reduction on imported production equipment against initial quotations, across five suppliers in China. <a class="metric-link" href="projects/capex-equipment-sourcing.html">Read case study</a></p>
+            <div class="meta"><span>Mirsaige Limited</span><span class="status status-actual">Actual</span></div>
+          </article>
+          <article class="metric">
+            <div class="num">45% <small>to</small> 65%+</div>
+            <p>Overall equipment effectiveness (OEE), raised through loss analysis and corrective actions.</p>
+            <div class="meta"><span>AAA High-Tech Industries Ltd.</span><span class="status status-actual">Actual</span></div>
+          </article>
+          <article class="metric">
+            <div class="num">15%</div>
+            <p>Less overstock of imported materials, through forecast-, MRP- and min-max-based planning.</p>
+            <div class="meta"><span>AAA High-Tech Industries Ltd.</span><span class="status status-actual">Actual</span></div>
+          </article>
+          <article class="metric">
+            <div class="num">10%</div>
+            <p>Plant efficiency gain through production and capacity planning.</p>
+            <div class="meta"><span>Navana Furniture Limited</span><span class="status status-actual">Actual</span></div>
+          </article>
+          <article class="metric">
+            <div class="num">3 <small>approvals</small></div>
+            <p>Company formation, trade licence and environmental location clearance secured; others in progress.</p>
+            <div class="meta"><span>Mirsaige Limited</span><span class="status status-actual">Actual</span></div>
+          </article>
+          <article class="metric">
+            <div class="num">4 <small>categories</small></div>
+            <p>Retail categories owned end to end for a new store, about 600 SKUs (est.), from market mapping to purchase order. <a class="metric-link" href="projects/multi-category-retail-sourcing.html">Read case study</a></p>
+            <div class="meta"><span>One Direction Companies Ltd.</span><span class="status status-deliverable">Deliverable</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section class="tab" data-tab="Planned Orders">
-  <h2>Planned Orders</h2>
-  <p class="note">Every planned order from the last run, sorted by release week then low-level code. Make items become work orders, Buy items purchase requisitions (or POs, see Settings). Tick orders, or click <b>Select due orders</b>, then <b>Create PR / PO</b>.</p>
-  <div class="scroll"><table id="tPO"></table></div>
-</section>
+    <!-- ============ EXPERTISE ============ -->
+    <section id="expertise" class="section-dark" aria-labelledby="exp-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Core expertise</p>
+          <h2 id="exp-title">Four areas, one end-to-end view</h2>
+          <p>Supply chain and procurement at the core, backed by plant setup and operations excellence.</p>
+        </div>
+        <div class="pillars">
+          <article class="pillar">
+            <p class="idx">01</p>
+            <h3>Procurement &amp; Strategic Sourcing</h3>
+            <p>Materials and capital equipment, bought on total value with clear governance.</p>
+            <ul class="tags"><li>Strategic sourcing</li><li>CAPEX equipment procurement</li><li>Supplier evaluation</li><li>Negotiation &amp; contracts</li><li>Procure-to-pay</li><li>Supplier agreements</li></ul>
+          </article>
+          <article class="pillar">
+            <p class="idx">02</p>
+            <h3>Supply Chain &amp; Inventory</h3>
+            <p>Material available without tying up cash.</p>
+            <ul class="tags"><li>Inventory optimisation (ABC/XYZ, min-max)</li><li>Demand &amp; material planning</li><li>MRP &amp; BOM</li><li>S&amp;OP</li><li>Category management</li><li>Assortment planning</li></ul>
+          </article>
+          <article class="pillar">
+            <p class="idx">03</p>
+            <h3>Greenfield Plant Setup &amp; CAPEX</h3>
+            <p>From business case to operational readiness.</p>
+            <ul class="tags"><li>Business cases &amp; feasibility</li><li>Trade feasibility (HS code, duty, landed cost)</li><li>CAPEX budgeting &amp; control</li><li>Earned value management</li><li>Statutory approvals</li><li>Factory layout</li></ul>
+          </article>
+          <article class="pillar">
+            <p class="idx">04</p>
+            <h3>Operations Excellence</h3>
+            <p>Find the real cause of losses, fix it, standardise it.</p>
+            <ul class="tags"><li>Lean Six Sigma (DMAIC)</li><li>Value stream mapping</li><li>OEE</li><li>Root cause analysis</li><li>5S &amp; Kaizen</li><li>Production planning</li></ul>
+          </article>
+        </div>
+        <div class="tools">
+          <h3>Tools</h3>
+          <p>PaiPai ERP · SAP MM (trained) · Power BI · SQL · Advanced Excel · Microsoft Project · Minitab · AutoCAD · SolidWorks</p>
+        </div>
+      </div>
+    </section>
 
-<section class="tab" data-tab="Exceptions">
-  <h2>Exceptions and action messages</h2>
-  <p class="note">Sorted by priority, then low-level code. Planned orders assume open orders arrive as scheduled: if you expedite or move one, update its date on Open Orders and run again.</p>
-  <div class="scroll"><table id="tExc"></table></div>
-</section>
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section-alt" aria-labelledby="proj-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Case studies</p>
+          <h2 id="proj-title">Five projects, eight case studies</h2>
+          <p>Each one separates completed work from work in progress. Confidential details are withheld.</p>
+        </div>
+        <div class="flagship">
+          <a class="project-card flagship-main" href="projects/greenfield-concrete-plant.html">
+            <span class="art art-lg"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 44V24l12 7v-7l12 7v-7l12 7V10h6v-6h6v6h6v34z"/><path d="M4 44h56M14 37h6M26 37h6M38 37h6"/><path d="M50 4v-2"/></svg></span>
+            <div class="top"><span class="no">01 · Greenfield project</span><span class="status status-ongoing">Ongoing</span></div>
+            <h3>Eco-Friendly Automated Concrete Bricks &amp; Blocks Plant</h3>
+            <p>Equipment sourcing from China, procurement governance, statutory setup and project controls for a two-line automated plant. Anonymised.</p>
+            <div class="rail rail-compact"><p class="rail-title">Project progress · Dec 2026</p><ol><li class="done"><span class="dot" aria-hidden="true"></span><span class="lbl">Feasibility</span></li><li class="done"><span class="dot" aria-hidden="true"></span><span class="lbl">Suppliers</span></li><li class="done"><span class="dot" aria-hidden="true"></span><span class="lbl">Governance</span></li><li class="done"><span class="dot" aria-hidden="true"></span><span class="lbl">Statutory setup</span></li><li class="done"><span class="dot" aria-hidden="true"></span><span class="lbl">Site &amp; layout</span></li><li class="now" aria-current="step"><span class="dot" aria-hidden="true"></span><span class="lbl">Financing &amp; import<em>Now</em></span></li><li class="next"><span class="dot" aria-hidden="true"></span><span class="lbl">Construc&shy;tion</span></li><li class="next"><span class="dot" aria-hidden="true"></span><span class="lbl">Commis&shy;sioning</span></li></ol></div>
+            <span class="more">Read case study</span>
+          </a>
+          <p class="flagship-label">Deep dives from this project</p>
+          <div class="deep-dives">
+            <a class="project-card deep" href="projects/sipoc-process-model.html">
+              <span class="art"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="18" width="10" height="12" rx="1"/><rect x="15" y="18" width="10" height="12" rx="1"/><rect x="28" y="16" width="10" height="16" rx="1"/><rect x="41" y="18" width="10" height="12" rx="1"/><rect x="54" y="18" width="8" height="12" rx="1"/><path d="M33 8v6M33 34v6"/></svg></span>
+              <div class="top"><span class="no">01.1 · Process design</span><span class="status status-actual">Actual deliverable</span></div>
+              <h3>SIPOC Model for Block &amp; Brick Manufacturing</h3>
+              <p>A one-page SIPOC-R of the whole operation, used to align sourcing, layout and readiness before the plant exists.</p>
+              <ul class="skill-tags" aria-label="Skills"><li>SIPOC</li><li>Process design</li><li>Quality gate</li></ul>
+              <span class="more">Read deep dive</span>
+            </a>
+            <a class="project-card deep" href="projects/capex-equipment-sourcing.html">
+              <span class="art"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M6 30h52l-6 12H12z"/><path d="M14 30V20h12v10M26 30V14h12v16M38 30V20h12v10"/><path d="M2 46c6 0 6-2 12-2s6 2 12 2 6-2 12-2 6 2 12 2 6-2 12-2"/></svg></span>
+              <div class="top"><span class="no">01.2 · Procurement</span><span class="status status-actual">Actual · anonymised</span></div>
+              <h3>CAPEX Equipment Sourcing: Two Production Lines</h3>
+              <p>Five suppliers evaluated, offers made like-for-like, landed cost analysed and a ~20% negotiated reduction on imported production lines.</p>
+              <ul class="skill-tags" aria-label="Skills"><li>Strategic sourcing</li><li>Landed cost</li><li>Negotiation</li></ul>
+              <span class="more">Read deep dive</span>
+            </a>
+            <a class="project-card deep" href="projects/project-controls-dashboard.html">
+              <span class="art"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M6 4v38h54"/><path d="M14 34v-8M24 34V18M34 34V22M44 34V12M54 34v-6"/><path d="M12 22l12-8 10 4 12-10 10 6"/></svg></span>
+              <div class="top"><span class="no">01.3 · Project controls</span><span class="status status-illustrative">Illustrative data</span></div>
+              <h3>Project Controls &amp; CAPEX Dashboard</h3>
+              <p>A 12-sheet Excel control workbook with an executive view: earned value, cost forecasts and milestone slippage.</p>
+              <ul class="skill-tags" aria-label="Skills"><li>Earned value</li><li>EAC forecasting</li><li>Excel</li></ul>
+              <span class="more">Read deep dive</span>
+            </a>
+          </div>
+        </div>
+        <p class="group-label"><span>More projects</span></p>
+        <div class="projects standalone">
+          <a class="project-card" href="projects/freeze-dried-food-plant.html">
+            <span class="art"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M32 4v40M14 14l36 20M50 14L14 34"/><path d="M27 8l5 5 5-5M27 40l5-5 5 5M14 20l6 0-2-6M50 28l-6 0 2 6M50 20h-6l2-6M14 28h6l-2 6"/></svg></span>
+            <div class="top"><span class="no">02 · Greenfield project</span><span class="status status-ongoing">Ongoing</span></div>
+            <h3>Freeze-Dried Fruits &amp; Vegetables Plant</h3>
+            <p>An export-oriented food processing plant taken from idea to business case, feasibility and supplier sourcing.</p>
+            <div class="rail rail-compact" style="--n:7"><p class="rail-title">Project progress · Dec 2026</p><ol><li class="done"><span class="dot" aria-hidden="true"></span><span class="lbl">Trade screen</span></li><li class="done"><span class="dot" aria-hidden="true"></span><span class="lbl">Business case</span></li><li class="done"><span class="dot" aria-hidden="true"></span><span class="lbl">Feasibility &amp; model</span></li><li class="done"><span class="dot" aria-hidden="true"></span><span class="lbl">Project charter</span></li><li class="now" aria-current="step"><span class="dot" aria-hidden="true"></span><span class="lbl">Supplier sourcing<em>Now</em></span></li><li class="next"><span class="dot" aria-hidden="true"></span><span class="lbl">Investment decision</span></li><li class="next"><span class="dot" aria-hidden="true"></span><span class="lbl">Plant setup</span></li></ol></div>
+                        <span class="more">Read case study</span>
+          </a>
+          <a class="project-card" href="projects/multi-category-retail-sourcing.html">
+            <span class="art"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="6" y="8" width="22" height="14" rx="2"/><rect x="36" y="8" width="22" height="14" rx="2"/><rect x="6" y="28" width="22" height="14" rx="2"/><rect x="36" y="28" width="22" height="14" rx="2"/></svg></span>
+            <div class="top"><span class="no">03 · Category sourcing</span><span class="status status-actual">Completed</span></div>
+            <h3>Multi-Category Retail Sourcing</h3>
+            <p>Four retail categories for a new store, from market mapping and SKU-level costing to supplier agreements and purchase orders.</p>
+            <ul class="skill-tags" aria-label="Skills"><li>Category sourcing</li><li>SKU costing</li><li>Negotiation</li></ul>
+            <span class="more">Read case study</span>
+          </a>
+          <a class="project-card" href="projects/demandiq-forecasting-tool.html">
+            <span class="art"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 40l12-12 10 6 14-16 20 8"/><path d="M40 18l20 8" stroke-dasharray="3 3"/><path d="M4 44h56"/><circle cx="16" cy="28" r="2"/><circle cx="26" cy="34" r="2"/><circle cx="40" cy="18" r="2"/></svg></span>
+            <div class="top"><span class="no">04 · Self-built planning tool</span><span class="status status-actual">Live demo · demo data</span></div>
+            <h3>DemandIQ: Demand Forecasting &amp; Inventory Planning Toolkit</h3>
+            <p>An Excel tool that picks the most accurate of five forecasting methods per SKU and turns it into safety stock and reorder alerts.</p>
+            <ul class="skill-tags" aria-label="Skills"><li>Forecasting</li><li>Safety stock</li><li>Live demo</li></ul>
+            <span class="more">Read case study</span>
+          </a>
+          <a class="project-card" href="projects/mrp-planning-tool.html">
+            <span class="art"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="24" y="4" width="16" height="10" rx="2"/><rect x="6" y="34" width="16" height="10" rx="2"/><rect x="24" y="34" width="16" height="10" rx="2"/><rect x="42" y="34" width="16" height="10" rx="2"/><path d="M32 14v10M14 24h36M14 24v10M32 24v10M50 24v10"/></svg></span>
+            <div class="top"><span class="no">05 · Self-built planning tool</span><span class="status status-actual">Live demo · demo data</span></div>
+            <h3>MRP Tool: Multi-Level Material Requirements Planning</h3>
+            <p>Turns the DemandIQ demand plan into dated purchase requisitions, purchase orders and work orders, with expedite and reschedule alerts.</p>
+            <ul class="skill-tags" aria-label="Skills"><li>MRP &amp; BOM</li><li>PR / PO workflow</li><li>Live demo</li></ul>
+            <span class="more">Read case study</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-<section class="tab" data-tab="PR-PO Log">
-  <h2>PR / PO / WO log</h2>
-  <p class="note">Documents created in this session. Tick open PRs and click <b>Convert PR to PO</b>. PRs are not netted until converted; POs and WOs are added to Open Orders (when the setting is Yes) and drop out of the next run's planned orders.</p>
-  <div class="scroll"><table id="tLog"></table></div>
-</section>
+    <!-- ============ HOW I WORK ============ -->
+    <section id="approach" aria-labelledby="approach-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How I work</p>
+          <h2 id="approach-title">Three habits behind the results</h2>
+        </div>
+        <div class="principles">
+          <article class="principle">
+            <h3>Buy on total value</h3>
+            <p>Quotations compared on technical fit, landed cost, delivery and after-sales support, not price alone.</p>
+          </article>
+          <article class="principle">
+            <h3>Make the numbers visible</h3>
+            <p>I build procurement and project control dashboards in Excel, Power BI and SQL, so decisions use the same figures.</p>
+          </article>
+          <article class="principle">
+            <h3>Fix the cause, not the symptom</h3>
+            <p>DMAIC and root cause analysis before any change to process or stock policy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section class="tab" data-tab="Reports">
-  <h2>Reports</h2>
-  <p class="note">In Excel, each button saves a PDF report automatically. Here each action adds a report to this list: open it and use your browser's Print → Save as PDF.</p>
-  <div class="scroll"><table id="tRep"></table></div>
-</section>
-</main>
-<footer>MRP Tool demo · engine ported line by line from the Excel workbook's formulas and checked against an independent Python MRP (identical results on the demo data and on 40 randomised data sets). Fictional data; no data leaves your browser.</footer>
-<div class="toast" id="toast"></div>
+    <!-- ============ CREDENTIALS ============ -->
+    <section id="credentials" class="section-alt" aria-labelledby="cred-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Certifications &amp; education</p>
+          <h2 id="cred-title">Credentials</h2>
+        </div>
+        <div class="cred-grid">
+          <div>
+            <h3 class="cred-sub">Certifications</h3>
+            <ul class="cred-list">
+              <li><span class="name">Project Management Professional (PMP)®</span><span class="by">Project Management Institute · <a href="https://www.credly.com/badges/a9012280-84a2-4a22-a399-943b7df1a7fe" rel="noopener" target="_blank">Verify<span class="visually-hidden"> PMP badge on Credly (opens in a new tab)</span></a></span><span class="yr">2025</span></li>
+              <li><span class="name">Lean Six Sigma Black Belt</span><span class="by">Certified by <strong>TÜV SÜD</strong> · <a href="https://portal.itscredible.com/qr/867227456347" rel="noopener" target="_blank">Verify</a></span><span class="yr">2026</span></li>
+              <li><span class="name">Lean Six Sigma Green Belt</span><span class="by">Six Sigma Academy Amsterdam</span><span class="yr">2026</span></li>
+              <li><span class="name">Business Processes in SAP S/4HANA Sourcing and Procurement</span><span class="by">SAP Learning · Course completion</span><span class="yr">2026</span></li>
+              <li><span class="name">Supply Chain Foundations: Procurement · Inventory Management · Demand Planning · Manufacturing &amp; Service Operations</span><span class="by">CSCMP · Four professional certificates</span><span class="yr">2025</span></li>
+              <li><span class="name">Supply Chain Management and Analytics</span><span class="by">Unilever</span><span class="yr">2024</span></li>
+            </ul>
+            <p class="cred-also"><strong>Also:</strong> Power BI Essential Training (LinkedIn Learning, 2025) · SQL for Data Analytics (365 Careers, 2024) · Global Import-Export (Bdjobs eLearning, 2024) · Sustainable Construction (Holcim, 2026) · AI Fluency (Anthropic, 2026)</p>
+          </div>
+          <div>
+            <h3 class="cred-sub">Education</h3>
+            <ul class="cred-list">
+              <li><span class="name">Postgraduate Diploma in Supply Chain Management</span><span class="by">International Supply Chain Education Alliance (ISCEA)</span><span class="yr">2023</span></li>
+              <li><span class="name">B.Sc. in Mechanical Engineering</span><span class="by">International University of Business Agriculture and Technology (IUBAT)</span><span class="yr">2014</span></li>
+              <li><span class="name">Higher Secondary Certificate (Science)</span><span class="by">Joypurhat Government College</span><span class="yr">2010</span></li>
+            </ul>
+            <h3 class="cred-sub" style="margin-top: 2.5rem;">Membership</h3>
+            <ul class="cred-list">
+              <li><span class="name">Project Management Institute, Bangladesh Chapter</span><span class="by">Member</span><span class="yr">2025–2026</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<script>
-// MRP engine for the web demo: a line-by-line port of build_scripts/v13/ref_mrp.py + ref_exc.py,
-// which match the Excel workbook's formulas. Pure function: state in, plan out.
-const MRP = (() => {
-  const DAY = 86400000;
-  const pd = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
-  const iso = t => new Date(t).toISOString().slice(0, 10);
-  const roundHalfUp = x => Math.floor(x + 0.5);
-  const ceil9 = x => Math.ceil(Math.round(x * 1e9) / 1e9);
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section-dark contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Happy to connect on supply chain, procurement and greenfield manufacturing.</h2>
+          <p style="color: var(--blue-300);">Email is the best way to reach me.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="mailto:maamunur@gmail.com">Email me</a>
+            <a class="btn btn-ghost" style="color:#fff; border-color: rgba(255,255,255,.35);" href="assets/cv/Md_Mamunur_Rashid_CV.pdf" download>Download CV</a>
+          </div>
+        </div>
+        <ul class="contact-lines">
+          <li><span>Email</span><a href="mailto:maamunur@gmail.com">maamunur@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mrmamunur" rel="noopener" target="_blank">linkedin.com/in/mrmamunur</a></li>
+          <li><span>Location</span><span style="color:#fff; letter-spacing:0; text-transform:none; font-size:1rem; font-weight:400; padding:0;">Dhaka, Bangladesh</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
-  function weeklyFc(plan, planStart, months, H) {
-    const out = new Array(H + 1).fill(0);
-    for (let t = 1; t <= H; t++) {
-      const ws = planStart + 7 * (t - 1) * DAY, we = ws + 6 * DAY;
-      months.forEach((m, k) => {
-        const d = new Date(m);
-        const me = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) - DAY;
-        const ov = (Math.min(we, me) - Math.max(ws, m)) / DAY + 1;
-        if (ov > 0) out[t] += plan[k] * ov / ((me - m) / DAY + 1);
-      });
-    }
-    return out;
-  }
-  const bucketOf = (due, ps) => due < ps ? 0 : Math.floor((due - ps) / (7 * DAY)) + 1;
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Md. Mamunur Rashid</span>
+      <span>Figures are from personal records. Confidential company and supplier details are withheld.</span>
+    </div>
+  </footer>
 
-  function run(S) {
-    const H = S.H, ps = pd(S.planStart), months = S.months.map(pd);
-    const I = {}; S.items.forEach((it, i) => { I[it.code] = Object.assign({ idx: i }, it); });
-    const codes = S.items.map(i => i.code);
-    const zero = () => new Array(H + 1).fill(0);
-    const indep = {}, fcw = {}; codes.forEach(c => indep[c] = zero());
-    S.fg.forEach(f => {
-      const w = weeklyFc(f.plan, ps, months, H); fcw[f.code] = w;
-      if (!I[f.code]) return;
-      for (let t = 0; t <= H; t++) {
-        const o = +(f.orders[t] || 0), fc = t > 0 ? roundHalfUp(w[t]) : 0;
-        indep[f.code][t] = f.include === false ? 0 : (t <= f.dtf ? o : Math.max(fc, o));
-      }
-    });
-    const bom = S.bom.filter(b => I[b.p] && I[b.c]);
-    const llc = {}; codes.forEach(c => llc[c] = 0);
-    for (let k = 0; k < 10; k++) bom.forEach(b => { llc[b.c] = Math.max(llc[b.c], llc[b.p] + 1); });
-    const srm = {}, srrel = {}, por = {}; codes.forEach(c => { srm[c] = zero(); srrel[c] = zero(); por[c] = zero(); });
-    S.sr.forEach(x => {
-      if (!I[x.item]) return;
-      const b = bucketOf(pd(x.due), ps);
-      if (b <= H) srm[x.item][b] += +x.qty;
-      const it = I[x.item];
-      if (it.mb === 'Make' && x.issued !== 'Yes') {
-        const rb = Math.max(0, b - it.lt);
-        if (rb <= H) srrel[x.item][rb] += +x.qty;
-      }
-    });
-    const rec = {}, maxL = Math.max(...codes.map(c => llc[c]));
-    for (let lvl = 0; lvl <= maxL; lvl++) {
-      codes.filter(c => llc[c] === lvl).forEach(c => {
-        const { lt: LT, oh: OH, al: AL, ss: SS, rule, lot: lq, poq: P, mult } = I[c];
-        const GR = indep[c].slice(), dep = zero();
-        bom.forEach(b => { if (b.c === c) for (let t = 0; t <= H; t++) { const v = b.q / (1 - b.s) * (por[b.p][t] + srrel[b.p][t]); GR[t] += v; dep[t] += v; } });
-        const SR = srm[c], POH = [], NR = [], RC = [], PAB = [];
-        let prevp = OH - AL, prevh = OH - AL;
-        for (let t = 0; t <= H; t++) {
-          const h = prevh + SR[t] - GR[t]; POH.push(h); prevh = h;
-          const nr = Math.max(0, GR[t] + SS - (prevp + SR[t])); NR.push(nr);
-          let r = 0;
-          if (nr > 1e-9) {
-            let b;
-            if (rule === 'LFL') b = nr;
-            else if (rule === 'FOQ') b = ceil9(nr / lq) * lq;
-            else if (rule === 'MOQ') b = Math.max(nr, lq);
-            else { let g = 0, s = 0; for (let k = t; k < Math.min(t + P, H + 1); k++) { g += GR[k]; s += SR[k]; } b = Math.max(nr, g + SS - prevp - s); }
-            r = ceil9(b / mult) * mult;
-          }
-          RC.push(r); const pab = prevp + SR[t] + r - GR[t]; PAB.push(pab); prevp = pab;
-        }
-        const POR = zero();
-        for (let t = 0; t <= H; t++) if (t <= LT) POR[0] += RC[t];
-        for (let t = 1; t <= H; t++) POR[t] = t + LT <= H ? RC[t + LT] : 0;
-        por[c] = POR;
-        rec[c] = { GR, IND: indep[c], DEP: dep, SR, POH, NR, RC, PAB, POR, LLC: llc[c] };
-      });
-    }
-    // exceptions (ref_exc.py + Engine message text)
-    const exc = S.items.map(it => {
-      const c = it.code, r = rec[c], SS = it.ss, u = it.uom, n = x => +x.toFixed(2);
-      const D = r.POR[0], E = r.SR[0];
-      let F = 99; for (let t = 0; t <= H; t++) if (r.POH[t] < SS - 1e-9) { F = t; break; }
-      let G = 99; for (let t = F + 1; t <= H && F < 99; t++) if (r.SR[t] > 0) { G = t; break; }
-      const Hq = r.POR[1];
-      let s1 = 99; for (let t = 1; t <= H; t++) if (r.SR[t] > 0) { s1 = t; break; }
-      const J = s1 < 99 ? r.SR[s1] : 0;
-      let rs = Infinity; if (s1 < 99) for (let t = s1; t <= H; t++) rs = Math.min(rs, r.POH[t] - SS);
-      const K = s1 < 99 && rs >= J - 1e-9;
-      const avg = r.GR.slice(1).reduce((a, b) => a + b, 0) / H, M = r.PAB[H];
-      const N = avg > 0 ? M > SS + S.excessWeeks * avg + 1e-9 : M > SS + 1e-9;
-      const pri = D > 1e-9 ? 1 : (E > 1e-9 || (F < 99 && G < 99)) ? 2 : Hq > 1e-9 ? 3 : K ? 4 : N ? 5 : 9;
-      const fs = F === 0 ? 'past due' : 'W' + F;
-      let msg = '';
-      if (D > 1e-9) msg += `Planned order ${n(D)} ${u} should already have been released: release today and expedite (needs lead-time compression). `;
-      if (E > 1e-9) msg += `Open order of ${n(E)} ${u} is past due: confirm the new date with the supplier or shop floor. `;
-      if (F < 99 && G < 99) msg += `Expedite the open order due W${G} to ${fs} (stock falls below safety stock first). `;
-      if (Hq > 1e-9) msg += `Release ${n(Hq)} ${u} this week. `;
-      if (K) msg += `Open order due W${s1} (${n(J)} ${u}) is not needed within the horizon: reschedule out or cancel. `;
-      if (N) msg += `End-of-horizon stock ${Math.round(M)} ${u} exceeds safety stock + ${S.excessWeeks} weeks of demand: review lot size or open orders. `;
-      const label = { 1: 'PAST-DUE RELEASE', 2: 'EXPEDITE', 3: 'RELEASE NOW', 4: 'RESCHEDULE OUT', 5: 'EXCESS', 9: 'OK' }[pri];
-      const qty = { 1: D, 2: E > 1e-9 ? E : J, 3: Hq, 4: J, 5: M, 9: 0 }[pri];
-      const when = { 1: 'Past due', 2: E > 1e-9 ? 'Past due' : `W${G} → ${fs}`, 3: 'W1', 4: 'W' + s1, 5: 'W' + H, 9: '' }[pri];
-      return { code: c, desc: it.desc, llc: llc[c], idx: I[c].idx, pri, label, qty, when, uom: u, msg: pri === 9 ? 'No action needed.' : msg.trim() };
-    }).sort((a, b) => a.pri - b.pri || a.llc - b.llc || a.idx - b.idx);
-    // planned orders: one per planned receipt, sorted by release bucket, LLC, item, due bucket
-    const orders = [];
-    S.items.forEach((it, i) => {
-      const r = rec[it.code];
-      for (let t = 0; t <= H; t++) if (r.RC[t] > 1e-9) {
-        const rb = Math.max(0, t - it.lt);
-        orders.push({ key: rb * 100000 + llc[it.code] * 1000 + i * (H + 1) + t + 1, item: it.code, desc: it.desc,
-          type: it.mb === 'Make' ? 'Work order' : 'Purchase req.', llc: llc[it.code], relB: rb, dueB: t,
-          relDate: rb === 0 ? null : iso(ps + 7 * (rb - 1) * DAY), dueDate: t === 0 ? null : iso(ps + 7 * (t - 1) * DAY),
-          qty: r.RC[t], uom: it.uom, status: rb === 0 ? 'PAST DUE — expedite' : rb === 1 ? 'RELEASE NOW' : 'Planned' });
-      }
-    });
-    orders.sort((a, b) => a.key - b.key);
-    return { rec, llc, indep, fcw, exc, orders, maxLevel: maxL };
-  }
-  return { run, weeklyFc, pd, iso, DAY };
-})();
-if (typeof module !== 'undefined') module.exports = MRP;
-
-const DEMO = {
- "planStart": "2026-12-07",
- "H": 12,
- "months": [
-  "2026-12-01",
-  "2027-01-01",
-  "2027-02-01"
- ],
- "fg": [
-  {
-   "code": "SKU-001",
-   "desc": "AquaPure Mineral Water 500ml x24",
-   "plan": [
-    1254,
-    1252,
-    1232
-   ],
-   "dtf": 2,
-   "orders": {
-    "1": 300,
-    "2": 270,
-    "3": 150
-   }
-  },
-  {
-   "code": "SKU-002",
-   "desc": "VitaBoost Energy Drink 250ml",
-   "plan": [
-    950,
-    932,
-    987
-   ],
-   "dtf": 2,
-   "orders": {
-    "0": 40,
-    "1": 230,
-    "2": 200,
-    "3": 90
-   }
-  },
-  {
-   "code": "SKU-003",
-   "desc": "ChillFresh Ice Cream Tub 1L",
-   "plan": [
-    414,
-    409,
-    451
-   ],
-   "dtf": 2,
-   "orders": {
-    "1": 100,
-    "2": 85,
-    "3": 40
-   }
-  },
-  {
-   "code": "SKU-004",
-   "desc": "SparkClean Laundry Detergent 2kg",
-   "plan": [
-    2768,
-    817,
-    1874
-   ],
-   "dtf": 2,
-   "orders": {
-    "1": 640,
-    "2": 600,
-    "3": 300
-   }
-  },
-  {
-   "code": "SKU-005",
-   "desc": "Royal Saffron Gift Box 50g",
-   "plan": [
-    19,
-    19,
-    19
-   ],
-   "dtf": 2,
-   "orders": {
-    "1": 6,
-    "2": 2,
-    "3": 5
-   }
-  }
- ],
- "items": [
-  {
-   "code": "SKU-001",
-   "desc": "AquaPure Mineral Water 500ml x24",
-   "type": "FG",
-   "mb": "Make",
-   "uom": "pack",
-   "lt": 1,
-   "oh": 600,
-   "al": 0,
-   "ss": 68,
-   "rule": "LFL",
-   "lot": 0,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "SKU-002",
-   "desc": "VitaBoost Energy Drink 250ml",
-   "type": "FG",
-   "mb": "Make",
-   "uom": "unit",
-   "lt": 1,
-   "oh": 520,
-   "al": 0,
-   "ss": 73,
-   "rule": "POQ",
-   "lot": 0,
-   "poq": 2,
-   "mult": 1
-  },
-  {
-   "code": "SKU-003",
-   "desc": "ChillFresh Ice Cream Tub 1L",
-   "type": "FG",
-   "mb": "Make",
-   "uom": "tub",
-   "lt": 1,
-   "oh": 300,
-   "al": 0,
-   "ss": 103,
-   "rule": "FOQ",
-   "lot": 250,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "SKU-004",
-   "desc": "SparkClean Laundry Detergent 2kg",
-   "type": "FG",
-   "mb": "Make",
-   "uom": "box",
-   "lt": 1,
-   "oh": 1400,
-   "al": 0,
-   "ss": 476,
-   "rule": "POQ",
-   "lot": 0,
-   "poq": 2,
-   "mult": 1
-  },
-  {
-   "code": "SKU-005",
-   "desc": "Royal Saffron Gift Box 50g",
-   "type": "FG",
-   "mb": "Make",
-   "uom": "box",
-   "lt": 1,
-   "oh": 50,
-   "al": 0,
-   "ss": 36,
-   "rule": "LFL",
-   "lot": 0,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "SA-110",
-   "desc": "Filled water bottle 500ml",
-   "type": "SA",
-   "mb": "Make",
-   "uom": "ea",
-   "lt": 1,
-   "oh": 3000,
-   "al": 0,
-   "ss": 0,
-   "rule": "FOQ",
-   "lot": 7200,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "SA-111",
-   "desc": "Blown PET bottle 500ml",
-   "type": "SA",
-   "mb": "Make",
-   "uom": "ea",
-   "lt": 1,
-   "oh": 9000,
-   "al": 0,
-   "ss": 0,
-   "rule": "POQ",
-   "lot": 0,
-   "poq": 2,
-   "mult": 100
-  },
-  {
-   "code": "SA-220",
-   "desc": "Energy drink syrup",
-   "type": "SA",
-   "mb": "Make",
-   "uom": "L",
-   "lt": 1,
-   "oh": 20,
-   "al": 0,
-   "ss": 0,
-   "rule": "FOQ",
-   "lot": 40,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "SA-230",
-   "desc": "Ice cream mix",
-   "type": "SA",
-   "mb": "Make",
-   "uom": "L",
-   "lt": 1,
-   "oh": 30,
-   "al": 0,
-   "ss": 0,
-   "rule": "LFL",
-   "lot": 0,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "SA-140",
-   "desc": "Detergent powder base",
-   "type": "SA",
-   "mb": "Make",
-   "uom": "kg",
-   "lt": 1,
-   "oh": 600,
-   "al": 0,
-   "ss": 0,
-   "rule": "FOQ",
-   "lot": 2000,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "SA-150",
-   "desc": "Filled saffron jar 50g",
-   "type": "SA",
-   "mb": "Make",
-   "uom": "ea",
-   "lt": 1,
-   "oh": 10,
-   "al": 0,
-   "ss": 0,
-   "rule": "LFL",
-   "lot": 0,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "PK-300",
-   "desc": "Corrugated tray x24",
-   "type": "PK",
-   "mb": "Buy",
-   "uom": "ea",
-   "lt": 2,
-   "oh": 800,
-   "al": 0,
-   "ss": 200,
-   "rule": "MOQ",
-   "lot": 2000,
-   "poq": 0,
-   "mult": 100
-  },
-  {
-   "code": "PK-310",
-   "desc": "Shrink film",
-   "type": "PK",
-   "mb": "Buy",
-   "uom": "m",
-   "lt": 2,
-   "oh": 400,
-   "al": 0,
-   "ss": 100,
-   "rule": "MOQ",
-   "lot": 1000,
-   "poq": 0,
-   "mult": 50
-  },
-  {
-   "code": "CN-250",
-   "desc": "Aluminium can 250ml",
-   "type": "PK",
-   "mb": "Buy",
-   "uom": "ea",
-   "lt": 3,
-   "oh": 400,
-   "al": 0,
-   "ss": 300,
-   "rule": "FOQ",
-   "lot": 1000,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "LD-250",
-   "desc": "Can end 202",
-   "type": "PK",
-   "mb": "Buy",
-   "uom": "ea",
-   "lt": 3,
-   "oh": 1500,
-   "al": 0,
-   "ss": 300,
-   "rule": "FOQ",
-   "lot": 1000,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "PK-130",
-   "desc": "Ice cream tub with lid 1L",
-   "type": "PK",
-   "mb": "Buy",
-   "uom": "ea",
-   "lt": 3,
-   "oh": 600,
-   "al": 0,
-   "ss": 100,
-   "rule": "MOQ",
-   "lot": 600,
-   "poq": 0,
-   "mult": 50
-  },
-  {
-   "code": "LB-130",
-   "desc": "Ice cream tub sleeve",
-   "type": "PK",
-   "mb": "Buy",
-   "uom": "ea",
-   "lt": 2,
-   "oh": 1200,
-   "al": 50,
-   "ss": 100,
-   "rule": "POQ",
-   "lot": 0,
-   "poq": 4,
-   "mult": 100
-  },
-  {
-   "code": "PK-140",
-   "desc": "Detergent carton 2kg",
-   "type": "PK",
-   "mb": "Buy",
-   "uom": "ea",
-   "lt": 3,
-   "oh": 3000,
-   "al": 0,
-   "ss": 300,
-   "rule": "FOQ",
-   "lot": 2500,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "PK-330",
-   "desc": "Saffron gift box",
-   "type": "PK",
-   "mb": "Buy",
-   "uom": "ea",
-   "lt": 6,
-   "oh": 40,
-   "al": 0,
-   "ss": 10,
-   "rule": "MOQ",
-   "lot": 100,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "LB-900",
-   "desc": "Traceability QR label",
-   "type": "PK",
-   "mb": "Buy",
-   "uom": "ea",
-   "lt": 2,
-   "oh": 6000,
-   "al": 0,
-   "ss": 500,
-   "rule": "FOQ",
-   "lot": 5000,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "CP-028",
-   "desc": "PET cap 28mm",
-   "type": "PK",
-   "mb": "Buy",
-   "uom": "ea",
-   "lt": 3,
-   "oh": 30000,
-   "al": 0,
-   "ss": 2000,
-   "rule": "FOQ",
-   "lot": 20000,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "LB-110",
-   "desc": "Water bottle label",
-   "type": "PK",
-   "mb": "Buy",
-   "uom": "ea",
-   "lt": 2,
-   "oh": 22000,
-   "al": 0,
-   "ss": 2000,
-   "rule": "POQ",
-   "lot": 0,
-   "poq": 3,
-   "mult": 500
-  },
-  {
-   "code": "PF-500",
-   "desc": "PET preform 500ml",
-   "type": "RM",
-   "mb": "Buy",
-   "uom": "ea",
-   "lt": 4,
-   "oh": 16000,
-   "al": 0,
-   "ss": 3000,
-   "rule": "FOQ",
-   "lot": 25000,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "RM-221",
-   "desc": "Caffeine-taurine premix",
-   "type": "RM",
-   "mb": "Buy",
-   "uom": "g",
-   "lt": 5,
-   "oh": 2000,
-   "al": 0,
-   "ss": 500,
-   "rule": "LFL",
-   "lot": 0,
-   "poq": 0,
-   "mult": 500
-  },
-  {
-   "code": "RM-222",
-   "desc": "Sugar",
-   "type": "RM",
-   "mb": "Buy",
-   "uom": "kg",
-   "lt": 2,
-   "oh": 40,
-   "al": 0,
-   "ss": 20,
-   "rule": "MOQ",
-   "lot": 100,
-   "poq": 0,
-   "mult": 25
-  },
-  {
-   "code": "RM-231",
-   "desc": "Skimmed milk powder",
-   "type": "RM",
-   "mb": "Buy",
-   "uom": "kg",
-   "lt": 4,
-   "oh": 40,
-   "al": 0,
-   "ss": 10,
-   "rule": "FOQ",
-   "lot": 100,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "RM-141",
-   "desc": "Surfactant (LAS)",
-   "type": "RM",
-   "mb": "Buy",
-   "uom": "kg",
-   "lt": 3,
-   "oh": 800,
-   "al": 0,
-   "ss": 100,
-   "rule": "FOQ",
-   "lot": 500,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "RM-142",
-   "desc": "Soda ash",
-   "type": "RM",
-   "mb": "Buy",
-   "uom": "kg",
-   "lt": 2,
-   "oh": 1200,
-   "al": 0,
-   "ss": 200,
-   "rule": "POQ",
-   "lot": 0,
-   "poq": 2,
-   "mult": 25
-  },
-  {
-   "code": "RM-500",
-   "desc": "Saffron threads",
-   "type": "RM",
-   "mb": "Buy",
-   "uom": "g",
-   "lt": 8,
-   "oh": 200,
-   "al": 0,
-   "ss": 0,
-   "rule": "LFL",
-   "lot": 0,
-   "poq": 0,
-   "mult": 50
-  },
-  {
-   "code": "JR-050",
-   "desc": "Glass jar 50g",
-   "type": "PK",
-   "mb": "Buy",
-   "uom": "ea",
-   "lt": 6,
-   "oh": 40,
-   "al": 0,
-   "ss": 5,
-   "rule": "MOQ",
-   "lot": 50,
-   "poq": 0,
-   "mult": 1
-  },
-  {
-   "code": "CP-050",
-   "desc": "Jar cap 53mm",
-   "type": "PK",
-   "mb": "Buy",
-   "uom": "ea",
-   "lt": 4,
-   "oh": 40,
-   "al": 0,
-   "ss": 5,
-   "rule": "MOQ",
-   "lot": 100,
-   "poq": 0,
-   "mult": 1
-  }
- ],
- "bom": [
-  {
-   "p": "SKU-001",
-   "c": "SA-110",
-   "q": 24,
-   "s": 0
-  },
-  {
-   "p": "SKU-001",
-   "c": "PK-300",
-   "q": 1,
-   "s": 0
-  },
-  {
-   "p": "SKU-001",
-   "c": "PK-310",
-   "q": 0.9,
-   "s": 0
-  },
-  {
-   "p": "SKU-001",
-   "c": "LB-900",
-   "q": 1,
-   "s": 0
-  },
-  {
-   "p": "SA-110",
-   "c": "SA-111",
-   "q": 1,
-   "s": 0.01
-  },
-  {
-   "p": "SA-110",
-   "c": "CP-028",
-   "q": 1,
-   "s": 0
-  },
-  {
-   "p": "SA-110",
-   "c": "LB-110",
-   "q": 1,
-   "s": 0.02
-  },
-  {
-   "p": "SA-111",
-   "c": "PF-500",
-   "q": 1,
-   "s": 0.005
-  },
-  {
-   "p": "SKU-002",
-   "c": "CN-250",
-   "q": 1,
-   "s": 0.01
-  },
-  {
-   "p": "SKU-002",
-   "c": "LD-250",
-   "q": 1,
-   "s": 0.01
-  },
-  {
-   "p": "SKU-002",
-   "c": "SA-220",
-   "q": 0.05,
-   "s": 0
-  },
-  {
-   "p": "SKU-002",
-   "c": "LB-900",
-   "q": 1,
-   "s": 0
-  },
-  {
-   "p": "SA-220",
-   "c": "RM-221",
-   "q": 20,
-   "s": 0
-  },
-  {
-   "p": "SA-220",
-   "c": "RM-222",
-   "q": 0.5,
-   "s": 0
-  },
-  {
-   "p": "SKU-003",
-   "c": "PK-130",
-   "q": 1,
-   "s": 0
-  },
-  {
-   "p": "SKU-003",
-   "c": "LB-130",
-   "q": 1,
-   "s": 0
-  },
-  {
-   "p": "SKU-003",
-   "c": "SA-230",
-   "q": 0.55,
-   "s": 0
-  },
-  {
-   "p": "SKU-003",
-   "c": "LB-900",
-   "q": 1,
-   "s": 0
-  },
-  {
-   "p": "SA-230",
-   "c": "RM-231",
-   "q": 0.12,
-   "s": 0
-  },
-  {
-   "p": "SA-230",
-   "c": "RM-222",
-   "q": 0.15,
-   "s": 0
-  },
-  {
-   "p": "SKU-004",
-   "c": "SA-140",
-   "q": 2,
-   "s": 0.01
-  },
-  {
-   "p": "SKU-004",
-   "c": "PK-140",
-   "q": 1,
-   "s": 0
-  },
-  {
-   "p": "SKU-004",
-   "c": "LB-900",
-   "q": 1,
-   "s": 0
-  },
-  {
-   "p": "SA-140",
-   "c": "RM-141",
-   "q": 0.2,
-   "s": 0
-  },
-  {
-   "p": "SA-140",
-   "c": "RM-142",
-   "q": 0.45,
-   "s": 0
-  },
-  {
-   "p": "SKU-005",
-   "c": "SA-150",
-   "q": 1,
-   "s": 0
-  },
-  {
-   "p": "SKU-005",
-   "c": "PK-330",
-   "q": 1,
-   "s": 0
-  },
-  {
-   "p": "SKU-005",
-   "c": "LB-900",
-   "q": 1,
-   "s": 0
-  },
-  {
-   "p": "SA-150",
-   "c": "RM-500",
-   "q": 50,
-   "s": 0
-  },
-  {
-   "p": "SA-150",
-   "c": "JR-050",
-   "q": 1,
-   "s": 0
-  },
-  {
-   "p": "SA-150",
-   "c": "CP-050",
-   "q": 1,
-   "s": 0
-  },
-  {
-   "p": "SA-150",
-   "c": "LB-900",
-   "q": 1,
-   "s": 0
-  }
- ],
- "sr": [
-  {
-   "no": "PO-4101",
-   "item": "PF-500",
-   "due": "2026-12-14",
-   "qty": 25000,
-   "issued": ""
-  },
-  {
-   "no": "PO-4102",
-   "item": "CN-250",
-   "due": "2026-12-28",
-   "qty": 2000,
-   "issued": ""
-  },
-  {
-   "no": "PO-4103",
-   "item": "RM-222",
-   "due": "2026-12-03",
-   "qty": 100,
-   "issued": ""
-  },
-  {
-   "no": "PO-4104",
-   "item": "PK-140",
-   "due": "2027-01-25",
-   "qty": 2500,
-   "issued": ""
-  },
-  {
-   "no": "WO-5101",
-   "item": "SA-140",
-   "due": "2026-12-07",
-   "qty": 2000,
-   "issued": "Yes"
-  },
-  {
-   "no": "PO-4105",
-   "item": "RM-142",
-   "due": "2026-12-21",
-   "qty": 600,
-   "issued": ""
-  },
-  {
-   "no": "PO-4106",
-   "item": "LB-130",
-   "due": "2027-02-15",
-   "qty": 1000,
-   "issued": ""
-  },
-  {
-   "no": "PO-4107",
-   "item": "RM-500",
-   "due": "2026-12-14",
-   "qty": 400,
-   "issued": ""
-  },
-  {
-   "no": "PO-4108",
-   "item": "CP-028",
-   "due": "2027-01-04",
-   "qty": 20000,
-   "issued": ""
-  },
-  {
-   "no": "PO-4109",
-   "item": "RM-141",
-   "due": "2027-01-18",
-   "qty": 500,
-   "issued": ""
-  }
- ]
-};
-(() => {
-const $ = id => document.getElementById(id);
-const fmt = (x, d = 0) => (x === null || x === undefined || x === '') ? '' : Number(x).toLocaleString('en-GB', { maximumFractionDigits: d, minimumFractionDigits: 0 });
-const q = x => Math.abs(x) < 1e-9 ? '' : fmt(x, Math.abs(x - Math.round(x)) > 1e-6 ? 2 : 0);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const dfmt = s => { if (!s) return 'Past due'; const d = new Date(s + 'T00:00:00Z'); return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: '2-digit', timeZone: 'UTC' }); };
-const TABS = ['Dashboard', 'Demand and MPS', 'Item Master', 'BOM', 'Open Orders', 'MRP Records', 'Planned Orders', 'Exceptions', 'PR-PO Log', 'Reports'];
-let S, R, ui;
-
-function fresh() {
-  S = JSON.parse(JSON.stringify(DEMO));
-  S.excessWeeks = 8; S.buyDoc = 'PR'; S.firm = 'Yes';
-  S.fg.forEach(f => f.include = true);
-  S.log = []; S.next = { PR: 1, PO: 1, WO: 1 }; S.runNo = 0; S.reports = [];
-  ui = { sel: new Set(), logSel: new Set(), recItem: 'SKU-001', stale: false, lastRun: null, docOf: {} };
-}
-const PS = () => MRP.pd(S.planStart);
-const pastDueDate = () => MRP.iso(PS() - MRP.DAY);
-const weekHdr = () => ['PD'].concat(Array.from({ length: S.H }, (_, i) => 'W' + (i + 1)));
-const weekDate = t => t === 0 ? 'Past due' : dfmt(MRP.iso(PS() + 7 * (t - 1) * MRP.DAY));
-const pri = { 'PAST-DUE RELEASE': 1, EXPEDITE: 2, 'RELEASE NOW': 3, 'RESCHEDULE OUT': 4, EXCESS: 5, OK: 9 };
-const pill = l => `<span class="pill p${pri[l] || 9}">${esc(l)}</span>`;
-const itemOf = c => S.items.find(i => i.code === c);
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 5200); }
-function stale() { ui.stale = true; renderStatus(); }
-
-// ---------------------------------------------------------------- actions
-function findOpenDoc(item, dueDate) {
-  const due = dueDate || pastDueDate();
-  const d = S.log.find(l => l.status === 'Open' && l.inOO !== 'Yes' && l.item === item && l.needBy === due);
-  return d ? d.no : '';
-}
-function runMRP(silent) {
-  R = MRP.run(S);
-  S.runNo++; ui.lastRun = new Date(); ui.stale = false; ui.sel.clear();
-  R.orders.forEach((o, i) => { o.n = i + 1; o.doc = findOpenDoc(o.item, o.dueDate); });
-  const c = countExc();
-  S.reports.unshift({ kind: 'run', title: `MRP Run ${pad(S.runNo)} report`, file: `MRP_Run_${pad(S.runNo)}`, at: new Date(), run: S.runNo,
-    summary: `${R.orders.length} planned orders · ${c[1]} past-due releases · ${c[2]} expedite · ${c[3]} release now · ${c[4]} reschedule out · ${c[5]} excess`,
-    exc: R.exc.filter(e => e.pri < 9).map(e => [e.code, e.desc, e.label, e.when, q(e.qty), e.msg]),
-    orders: R.orders.map(o => [o.n, o.item, o.desc, o.type, o.relB ? 'W' + o.relB : 'Past due', dfmt(o.relDate), dfmt(o.dueDate), fmt(o.qty), o.uom, o.status]) });
-  renderAll();
-  if (!silent) toast(`MRP run ${S.runNo} finished.\n${R.orders.length} planned orders.\n${c[1]} past-due releases · ${c[2]} expedite · ${c[3]} release now · ${c[4]} reschedule out · ${c[5]} excess\nRun report added to Reports.`);
-}
-const pad = n => String(n).padStart(3, '0');
-function countExc() { const c = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 9: 0 }; R.exc.forEach(e => c[e.pri]++); return c; }
-function selectDue() {
-  let n = 0; ui.sel.clear();
-  R.orders.forEach(o => { if (!o.doc && o.relB <= 1) { ui.sel.add(o.n); n++; } });
-  renderPO(); showTab('Planned Orders');
-  toast(`${n} past-due and release-now orders selected.\nReview them, then click Create PR / PO.`);
-}
-function nextNo(t) { return `${t}-${String(S.next[t]++).padStart(5, '0')}`; }
-function addOpenOrder(no, item, needBy, qty, isWO) { S.sr.push({ no, item, due: needBy, qty, issued: isWO ? 'No' : '', created: true }); return true; }
-function createPRPO() {
-  if (ui.stale && !confirmBox('The plan is out of date (inputs changed since the last run). Create documents from the last run anyway?')) return;
-  const firm = S.firm !== 'No'; let nPR = 0, nPO = 0, nWO = 0, nFirm = 0, nSkip = 0; const rows = [];
-  R.orders.forEach(o => {
-    if (!ui.sel.has(o.n)) return;
-    if (o.doc) { nSkip++; return; }
-    const type = o.type === 'Work order' ? 'WO' : (S.buyDoc === 'PO' ? 'PO' : 'PR');
-    const no = nextNo(type); let note = '';
-    const needBy = o.dueDate || pastDueDate();
-    if (!o.dueDate) note += 'Need-by is past due (dated the day before plan start): expedite. ';
-    if (!o.relDate) note += 'Release was past due: release today and expedite. ';
-    let added = false;
-    if (type !== 'PR' && firm) { added = addOpenOrder(no, o.item, needBy, o.qty, type === 'WO'); nFirm++; if (type === 'WO') note += 'Components stay planned until you set Components issued = Yes on Open Orders. '; }
-    const l = { no, type, at: new Date(), run: S.runNo, item: o.item, desc: o.desc, qty: o.qty, uom: o.uom, relDate: o.relDate || MRP.iso(PS()), needBy, status: 'Open', inOO: added ? 'Yes' : 'No', source: `Planned order ${o.n}, run ${S.runNo}`, note: note.trim() };
-    S.log.push(l); rows.push(l); o.doc = no;
-    if (type === 'PR') nPR++; else if (type === 'PO') nPO++; else nWO++;
-  });
-  ui.sel.clear();
-  if (!rows.length) { toast('No documents created. Tick orders on Planned Orders (or click Select due orders) first.' + (nSkip ? `\n${nSkip} selected order(s) already have a document.` : '')); renderPO(); return; }
-  if (nFirm) ui.stale = true;
-  const tag = (n, t) => n ? `_${n}${t}` : '';
-  S.reports.unshift({ kind: 'doc', title: 'PR / PO / WO Report: documents created', file: `Order_Release_Run_${pad(S.runNo)}${tag(nPR, 'PR')}${tag(nPO, 'PO')}${tag(nWO, 'WO')}`, at: new Date(), run: S.runNo,
-    summary: `${rows.length} created: ${nPR} PR, ${nPO} PO, ${nWO} WO`, docs: rows.map(docRow) });
-  renderAll(); showTab('PR-PO Log');
-  toast(`Created ${rows.length} document(s): ${nPR} PR, ${nPO} PO, ${nWO} WO.` + (nFirm ? `\n${nFirm} added to Open Orders. Click Run MRP to update the plan.` : '') + (nSkip ? `\n${nSkip} already had a document and were skipped.` : '') + '\nReport added to Reports.');
-}
-const docRow = l => [l.no, l.type, l.item, l.desc, fmt(l.qty), l.uom, dfmt(l.relDate), dfmt(l.needBy), l.source, l.note];
-function convertPR() {
-  const firm = S.firm !== 'No'; const rows = []; let nFirm = 0;
-  S.log.slice().forEach(l => {
-    if (!ui.logSel.has(l.no) || l.type !== 'PR' || l.status !== 'Open') return;
-    const no = nextNo('PO'); let added = false;
-    if (firm) { added = addOpenOrder(no, l.item, l.needBy, l.qty, false); nFirm++; }
-    const n = Object.assign({}, l, { no, type: 'PO', at: new Date(), run: S.runNo, status: 'Open', inOO: added ? 'Yes' : 'No', source: 'From ' + l.no });
-    l.status = 'Converted to ' + no; S.log.push(n); rows.push(n);
-  });
-  ui.logSel.clear();
-  if (!rows.length) { toast('No open PRs selected. Tick open PRs in the log first.'); renderLog(); return; }
-  if (nFirm) ui.stale = true;
-  S.reports.unshift({ kind: 'doc', title: 'PO Report: PRs converted to POs', file: `PR_to_PO_Run_${pad(S.runNo)}_${rows.length}PO`, at: new Date(), run: S.runNo, summary: `${rows.length} PR(s) converted to PO`, docs: rows.map(docRow) });
-  renderAll();
-  toast(`${rows.length} PR(s) converted to PO.` + (nFirm ? `\n${nFirm} added to Open Orders. Click Run MRP to update the plan.` : '') + '\nReport added to Reports.');
-}
-function confirmBox(msg) { return window.confirm(msg); }
-
-// ---------------------------------------------------------------- report window
-function openReport(i) {
-  const r = S.reports[i];
-  const tbl = (hdr, rows) => `<table><tr>${hdr.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.map(x => `<tr>${x.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table>`;
-  let body = `<h1>${esc(r.title)}</h1><p class="m">${esc(r.at.toLocaleString('en-GB'))} · Run ${r.run} · Plan start ${dfmt(S.planStart)} · ${esc(r.summary)}</p><p class="m">MRP Tool live demo · fictional demo data</p>`;
-  if (r.kind === 'run') body += `<h2>Exceptions</h2>${tbl(['Item', 'Description', 'Action', 'When', 'Qty', 'Message'], r.exc)}<h2>Planned orders</h2>${tbl(['#', 'Item', 'Description', 'Type', 'Release wk', 'Release date', 'Due date', 'Qty', 'UoM', 'Status'], r.orders)}`;
-  else body += tbl(['Document', 'Type', 'Item', 'Description', 'Qty', 'UoM', 'Release date', 'Need-by', 'Source', 'Note'], r.docs) + `<div class="sig"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div>`;
-  const w = window.open('', '_blank');
-  if (!w) { toast('Your browser blocked the report window. Allow pop-ups for this page and try again.'); return; }
-  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(r.file)}</title><style>
-    body{font:12px/1.4 Inter,system-ui,sans-serif;color:#13233f;margin:24px}h1{font-family:Georgia,serif;font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:18px 0 6px}
-    .m{color:#55607a;margin:2px 0}table{border-collapse:collapse;width:100%;margin-top:8px}th,td{border:1px solid #d5dae3;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eef1f6}
-    .sig{display:flex;gap:40px;margin-top:90px}.sig div{flex:1;border-top:1px solid #13233f;padding-top:4px}
-    @page{size:landscape;margin:12mm}@media print{.np{display:none}}</style></head><body><p class="np"><button onclick="print()">Print / Save as PDF</button></p>${body}</body></html>`);
-  w.document.close();
-}
-
-// ---------------------------------------------------------------- rendering
-function renderStatus() {
-  $('status').innerHTML = `Run ${S.runNo} · ${ui.lastRun ? ui.lastRun.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : ''} · ` +
-    (ui.stale ? '<b class="stale">Out of date: click Run MRP</b>' : '<b class="ok">Up to date</b>');
-}
-function renderDash() {
-  const c = countExc();
-  const tiles = [['Items planned', S.items.length, 'in item master', ''], ['Planned orders', R.orders.length, `in ${S.H}-week horizon`, ''], ['Past-due releases', c[1], 'items', 'red'],
-    ['Expedite', c[2], 'items', 'red'], ['Release now', c[3], 'items (W1)', 'amb'], ['Reschedule / excess', c[4] + c[5], 'items', 'blu']];
-  $('tiles').innerHTML = tiles.map(t => `<div class="tile ${t[3]}"><div class="k">${t[0]}</div><div class="v">${t[1]}</div><div class="s">${t[2]}</div></div>`).join('');
-  $('tEnd').innerHTML = `<tr><th>Plan</th><th>End item</th><th>Description</th><th class="n">12-wk demand</th><th class="n">On hand</th><th class="n">Safety stock</th><th>Action</th></tr>` +
-    S.fg.map((f, i) => { const it = itemOf(f.code), e = R.exc.find(x => x.code === f.code); const d = R.rec[f.code].IND.reduce((a, b) => a + b, 0);
-      return `<tr><td><input type="checkbox" data-inc="${i}" ${f.include ? 'checked' : ''}></td><td><a href="#" data-rec="${f.code}">${f.code}</a></td><td>${esc(f.desc)}</td><td class="n">${fmt(d)}</td><td class="n">${fmt(it.oh)}</td><td class="n">${fmt(it.ss)}</td><td>${pill(e.label)}</td></tr>`; }).join('');
-  const wo = new Array(S.H + 1).fill(0), pr = new Array(S.H + 1).fill(0);
-  R.orders.forEach(o => (o.type === 'Work order' ? wo : pr)[o.relB]++);
-  $('tWeeks').innerHTML = `<tr><th>Week</th><th>Start</th><th class="n">Work orders</th><th class="n">Purchase reqs</th></tr>` +
-    weekHdr().map((w, t) => `<tr><td>${w}</td><td>${weekDate(t)}</td><td class="n">${wo[t]}</td><td class="n">${pr[t]}</td></tr>`).join('');
-  $('psLbl').textContent = dfmt(S.planStart); $('sBuy').value = S.buyDoc; $('sFirm').value = S.firm; $('sExc').value = S.excessWeeks;
-}
-function renderDemand() {
-  const mo = S.months.map(m => new Date(m + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' }));
-  $('tPlan').innerHTML = `<tr><th>End item</th><th>Description</th>${mo.map(m => `<th class="n">${m}</th>`).join('')}<th>Booked orders (PD, W1, W2, W3)</th></tr>` +
-    S.fg.map((f, i) => `<tr><td>${f.code}</td><td>${esc(f.desc)}</td>${f.plan.map((v, k) => `<td class="n"><input type="number" min="0" step="1" value="${v}" data-plan="${i},${k}"></td>`).join('')}<td>${[0, 1, 2, 3].map(t => fmt(f.orders[t] || 0)).join(' · ')}</td></tr>`).join('');
-  $('tMps').innerHTML = `<tr><th>End item</th>${weekHdr().map(w => `<th class="n">${w}</th>`).join('')}<th class="n">Total</th></tr>` +
-    S.fg.map(f => { const v = R.rec[f.code].IND; return `<tr><td>${f.code}</td>${v.map(x => `<td class="n">${q(x)}</td>`).join('')}<td class="n"><b>${fmt(v.reduce((a, b) => a + b, 0))}</b></td></tr>`; }).join('');
-}
-function renderItems() {
-  const ruleSel = (i, r) => `<select data-it="${i},rule">${['LFL', 'FOQ', 'MOQ', 'POQ'].map(x => `<option ${x === r ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
-  const num = (i, k, v, w) => `<input type="number" min="0" step="any" value="${v}" data-it="${i},${k}" style="width:${w || 84}px">`;
-  $('tItems').innerHTML = `<tr><th>Item</th><th>Description</th><th>Type</th><th>Make / Buy</th><th>UoM</th><th class="n">LT (wks)</th><th class="n">On hand</th><th class="n">Allocated</th><th class="n">Safety stock</th><th>Lot rule</th><th class="n">Lot qty</th><th class="n">POQ wks</th><th class="n">Multiple</th><th class="n">LLC</th></tr>` +
-    S.items.map((it, i) => `<tr><td><a href="#" data-rec="${it.code}">${it.code}</a></td><td>${esc(it.desc)}</td><td>${it.type}</td><td>${it.mb}</td><td>${it.uom}</td><td class="n">${num(i, 'lt', it.lt, 56)}</td><td class="n">${num(i, 'oh', it.oh)}</td><td class="n">${num(i, 'al', it.al, 70)}</td><td class="n">${num(i, 'ss', it.ss)}</td><td>${ruleSel(i, it.rule)}</td><td class="n">${num(i, 'lot', it.lot)}</td><td class="n">${num(i, 'poq', it.poq, 56)}</td><td class="n">${num(i, 'mult', it.mult, 70)}</td><td class="n">${R.llc[it.code]}</td></tr>`).join('');
-}
-function renderBOM() {
-  const kids = p => S.bom.filter(b => b.p === p);
-  const node = (code, q, s) => { const it = itemOf(code), k = kids(code);
-    return `<li><a href="#" data-rec="${code}" class="code">${code}</a> ${esc(it.desc)}${q !== undefined ? ` <span class="q">× ${q}${s ? ` (scrap ${(s * 100).toFixed(1)}%)` : ''}</span>` : ''}<span class="chip">LLC ${R.llc[code]}</span><span class="chip">${it.mb} · LT ${it.lt}w</span>${k.length ? `<ul>${k.map(b => node(b.c, b.q, b.s)).join('')}</ul>` : ''}</li>`; };
-  $('bomTrees').innerHTML = S.fg.map(f => `<div class="card tree"><ul>${node(f.code)}</ul></div>`).join('');
-}
-function renderOO() {
-  $('tOO').innerHTML = `<tr><th>Order no.</th><th>Item</th><th>Description</th><th>Due date</th><th>Week</th><th class="n">Open qty</th><th>Status</th><th>Components issued? (WOs)</th></tr>` +
-    S.sr.map((o, i) => { const it = itemOf(o.item), b = MRP.pd(o.due) < PS() ? 0 : Math.floor((MRP.pd(o.due) - PS()) / (7 * MRP.DAY)) + 1;
-      const st = b === 0 ? 'PAST DUE — confirm or expedite' : b > S.H ? 'Beyond horizon — not netted' : 'OK';
-      return `<tr><td>${o.no}${o.created ? '<span class="chip">created here</span>' : ''}</td><td><a href="#" data-rec="${o.item}">${o.item}</a></td><td>${esc(it.desc)}</td><td><input type="date" value="${o.due}" data-oo="${i},due"></td><td>${b === 0 ? 'Past due' : b > S.H ? 'Beyond W' + S.H : 'W' + b}</td><td class="n">${fmt(o.qty)}</td><td>${b === 0 ? `<span class="pill p1">${st}</span>` : st}</td><td>${it.mb === 'Make' ? `<select data-oo="${i},issued"><option ${o.issued !== 'Yes' ? 'selected' : ''}>No</option><option ${o.issued === 'Yes' ? 'selected' : ''}>Yes</option></select>` : ''}</td></tr>`; }).join('');
-}
-function renderRec() {
-  const c = ui.recItem, r = R.rec[c], it = itemOf(c);
-  $('recItem').innerHTML = S.items.map(i => `<option value="${i.code}" ${i.code === c ? 'selected' : ''}>${i.code} · ${esc(i.desc)}</option>`).join('');
-  $('recInfo').textContent = `${it.mb} · LLC ${r.LLC} · lead time ${it.lt} wk · on hand ${fmt(it.oh)}${it.al ? ' (allocated ' + fmt(it.al) + ')' : ''} · safety stock ${fmt(it.ss)} · ${it.rule}${it.rule === 'FOQ' || it.rule === 'MOQ' ? ' ' + fmt(it.lot) : it.rule === 'POQ' ? ' ' + it.poq + ' wks' : ''}${it.mult > 1 ? ' · multiple ' + it.mult : ''} · ${it.uom}`;
-  const rows = [['Independent demand (MPS)', r.IND], ['Dependent demand (from parents)', r.DEP], ['Gross requirements', r.GR, 1], ['Scheduled receipts', r.SR], ['Projected on hand (no new orders)', r.POH, 0, 'neg'],
-    ['Net requirements', r.NR], ['Planned order receipts', r.RC, 1], ['Projected available balance', r.PAB, 1], ['Planned order releases', r.POR, 1, 'por']];
-  $('tRec').innerHTML = `<tr><th></th>${weekHdr().map((w, t) => `<th class="n">${w}<br><span style="font-weight:400">${t ? weekDate(t).slice(0, 6) : ''}</span></th>`).join('')}</tr>` +
-    rows.map(([l, v, b, k]) => `<tr><td>${b ? '<b>' + l + '</b>' : l}</td>${v.map((x, t) => { let cl = 'n';
-      if (k === 'por' && x > 1e-9) cl += t === 0 ? ' cr' : t === 1 ? ' ca' : ''; if (k === 'neg' && x < -1e-9) cl += ' cn';
-      return `<td class="${cl}">${k === 'neg' || l.startsWith('Projected available') ? fmt(Math.round(x * 100) / 100, 2) : q(x)}</td>`; }).join('')}</tr>`).join('');
-  const par = S.bom.filter(b => b.c === c).map(b => `${b.p} (× ${b.q}${b.s ? ', scrap ' + (b.s * 100).toFixed(1) + '%' : ''})`);
-  const e = R.exc.find(x => x.code === c);
-  $('recWhere').innerHTML = (par.length ? `Used in: ${par.join(', ')}. ` : 'End item. ') + `Action: ${pill(e.label)} ${esc(e.msg)}`;
-}
-function renderPO() {
-  $('tPO').innerHTML = `<tr><th>Select</th><th class="n">#</th><th>Item</th><th>Description</th><th>Order type</th><th class="n">LLC</th><th>Release week</th><th>Release date</th><th>Due week</th><th>Due date</th><th class="n">Qty</th><th>UoM</th><th>Status</th><th>Document</th></tr>` +
-    R.orders.map(o => `<tr><td><input type="checkbox" data-sel="${o.n}" ${ui.sel.has(o.n) ? 'checked' : ''} ${o.doc ? 'disabled' : ''}></td><td class="n">${o.n}</td><td><a href="#" data-rec="${o.item}">${o.item}</a></td><td>${esc(o.desc)}</td><td>${o.type}</td><td class="n">${o.llc}</td><td>${o.relB ? 'W' + o.relB : 'Past due'}</td><td>${dfmt(o.relDate)}</td><td>${o.dueB ? 'W' + o.dueB : 'Past due'}</td><td>${dfmt(o.dueDate)}</td><td class="n"><b>${fmt(o.qty)}</b></td><td>${o.uom}</td><td>${o.relB === 0 ? '<span class="pill p1">PAST DUE — expedite</span>' : o.relB === 1 ? '<span class="pill p3">RELEASE NOW</span>' : 'Planned'}</td><td>${o.doc}</td></tr>`).join('');
-}
-function renderExc() {
-  $('tExc').innerHTML = `<tr><th>Item</th><th>Description</th><th class="n">LLC</th><th>Action</th><th>When</th><th class="n">Qty</th><th>Message</th></tr>` +
-    R.exc.map(e => `<tr class="click" data-rec="${e.code}"><td><b>${e.code}</b></td><td>${esc(e.desc)}</td><td class="n">${e.llc}</td><td>${pill(e.label)}</td><td>${e.when}</td><td class="n">${q(e.qty)}</td><td class="wrap">${esc(e.msg)}</td></tr>`).join('');
-}
-function renderLog() {
-  $('tLog').innerHTML = S.log.length ? `<tr><th>Select</th><th>Document</th><th>Type</th><th>Created</th><th class="n">Run</th><th>Item</th><th>Description</th><th class="n">Qty</th><th>UoM</th><th>Release date</th><th>Need-by</th><th>Status</th><th>In Open Orders</th><th>Source</th><th>Note</th></tr>` +
-    S.log.map(l => `<tr><td>${l.type === 'PR' && l.status === 'Open' ? `<input type="checkbox" data-lsel="${l.no}" ${ui.logSel.has(l.no) ? 'checked' : ''}>` : ''}</td><td><b>${l.no}</b></td><td>${l.type}</td><td>${l.at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</td><td class="n">${l.run}</td><td>${l.item}</td><td>${esc(l.desc)}</td><td class="n">${fmt(l.qty)}</td><td>${l.uom}</td><td>${dfmt(l.relDate)}</td><td>${dfmt(l.needBy)}</td><td>${esc(l.status)}</td><td>${l.inOO}</td><td>${esc(l.source)}</td><td class="wrap">${esc(l.note)}</td></tr>`).join('')
-    : '<tr><td>No documents yet. Go to Planned Orders, click Select due orders, then Create PR / PO.</td></tr>';
-}
-function renderRep() {
-  $('tRep').innerHTML = S.reports.length ? `<tr><th>Report</th><th>File name (Excel version)</th><th>Created</th><th>Summary</th><th></th></tr>` +
-    S.reports.map((r, i) => `<tr><td>${esc(r.title)}</td><td>${esc(r.file)}.pdf</td><td>${r.at.toLocaleTimeString('en-GB')}</td><td>${esc(r.summary)}</td><td><button data-rep="${i}">Open</button></td></tr>`).join('')
-    : '<tr><td>No reports yet.</td></tr>';
-}
-function renderAll() { renderStatus(); renderDash(); renderDemand(); renderItems(); renderBOM(); renderOO(); renderRec(); renderPO(); renderExc(); renderLog(); renderRep(); }
-function showTab(t) { document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s.dataset.tab === t)); document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.textContent === t)); }
-
-// ---------------------------------------------------------------- events
-$('tabs').innerHTML = TABS.map(t => `<button>${t}</button>`).join('');
-$('tabs').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') showTab(e.target.textContent); });
-$('bRun').onclick = () => runMRP(); $('bSel').onclick = selectDue; $('bCreate').onclick = createPRPO; $('bConvert').onclick = convertPR;
-$('bReset').onclick = () => { if (confirmBox('Restore the original demo data? Documents and reports from this session are cleared.')) { fresh(); runMRP(true); showTab('Dashboard'); toast('Demo data restored.'); } };
-$('recItem').onchange = e => { ui.recItem = e.target.value; renderRec(); };
-$('sBuy').onchange = e => { S.buyDoc = e.target.value; };
-$('sFirm').onchange = e => { S.firm = e.target.value; };
-$('sExc').onchange = e => { S.excessWeeks = Math.max(1, +e.target.value || 8); stale(); };
-document.addEventListener('click', e => {
-  const r = e.target.closest('[data-rec]'); if (r) { e.preventDefault(); ui.recItem = r.dataset.rec; renderRec(); showTab('MRP Records'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  const p = e.target.closest('[data-rep]'); if (p) openReport(+p.dataset.rep);
-});
-document.addEventListener('change', e => {
-  const d = e.target.dataset;
-  if (d.inc !== undefined) { S.fg[+d.inc].include = e.target.checked; stale(); }
-  else if (d.plan) { const [i, k] = d.plan.split(',').map(Number); S.fg[i].plan[k] = Math.max(0, +e.target.value || 0); stale(); }
-  else if (d.it) { const [i, k] = d.it.split(','); const it = S.items[+i];
-    if (k === 'rule') it.rule = e.target.value; else { let v = Math.max(0, +e.target.value || 0); if (k === 'lt' || k === 'poq') v = Math.round(v); if (k === 'mult') v = v || 1; if ((k === 'lot') && v === 0 && (it.rule === 'FOQ')) v = 1; it[k] = v; e.target.value = v; }
-    if (it.rule === 'FOQ' && !it.lot) it.lot = 1; if (it.rule === 'POQ' && !it.poq) it.poq = 1; stale(); }
-  else if (d.oo) { const [i, k] = d.oo.split(','); if (k === 'due') { if (e.target.value) S.sr[+i].due = e.target.value; } else S.sr[+i].issued = e.target.value; stale(); }
-  else if (d.sel) { e.target.checked ? ui.sel.add(+d.sel) : ui.sel.delete(+d.sel); }
-  else if (d.lsel) { e.target.checked ? ui.logSel.add(d.lsel) : ui.logSel.delete(d.lsel); }
-});
-fresh(); runMRP(true); showTab('Dashboard');
-})();
-</script>
+  <script src="assets/js/main.js?v=20261208-2" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cc2ecf73389e42f88272f6c5a3b8454e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
