@@ -833,3 +833,12 @@ section { padding-block: var(--space); }
 .more-work strong { display: block; font-size: .95rem; font-weight: 600; line-height: 1.35; }
 .more-work span { display: block; margin-top: .3rem; font-size: .78rem; color: var(--ink-soft); }
 .more-work a::after { content: "→"; display: block; margin-top: .4rem; color: var(--gold-700); font-size: .85rem; }
+
+/* ---------- Logo mark (Dec 2026): MR ligature SVG replaces the text box ---------- */
+.brand-mark.brand-logo { background: none; box-shadow: none; border: 0; padding: 0; border-radius: 0; }
+.brand-mark.brand-logo img { display: block; width: 42px; height: 42px; }
+.brand:hover .brand-mark.brand-logo { box-shadow: none; }
+.brand:hover .brand-mark.brand-logo img { filter: brightness(1.15); }
+
+/* Four achievement cards: two per row */
+@media (min-width: 901px) { .metrics > .metric:first-child:nth-last-child(4), .metrics > .metric:first-child:nth-last-child(4) ~ .metric { grid-column: span 3; } }
