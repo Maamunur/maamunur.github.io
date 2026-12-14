@@ -661,10 +661,7 @@ section { padding-block: var(--space); }
 @media (max-width: 420px) { .brand-name small { letter-spacing: .1em; } }
 
 /* ---------- Justified body text ---------- */
-.hero .lead, .about-grid .body p, .tl-body p, .metric p, .pillar p, .project-card p,
-.principles p, .prose p, .prose li, .flow-panel p:not(.flow-where), .section-head p, .contact p {
-  text-align: justify; hyphens: auto; -webkit-hyphens: auto;
-}
+/* Body text stays left-aligned: justified text left large gaps in narrow cards */
 .badge strong .tuv, .badge small .tuv { font-weight: 700; color: var(--navy-800); letter-spacing: .02em; }
 .cred-list .by strong, .by strong { color: var(--navy-800); font-weight: 700; }
 
@@ -804,3 +801,18 @@ section { padding-block: var(--space); }
 /* v26: compact secondary certifications */
 .cred-also { margin-top: 1.2rem; font-size: .9rem; color: var(--ink-soft); line-height: 1.6; }
 .cred-also strong { color: var(--navy-800); }
+
+/* ---------- Hero proof figures (recruiter view, Dec 2026) ---------- */
+.facts.facts-hero { grid-template-columns: repeat(3, 1fr); margin: 1.6rem 0 .4rem; border-bottom: 1px solid var(--line); }
+.facts.facts-hero .fact { padding: .9rem 1rem .9rem 0; }
+.facts.facts-hero .fact strong { font-size: 1.55rem; }
+.facts.facts-hero .fact span { font-size: .8rem; }
+@media (max-width: 860px) {
+  .facts.facts-hero { grid-template-columns: repeat(3, 1fr); }
+  .portrait { max-width: 104px; }
+  .portrait img { border-radius: 50%; }
+}
+@media (max-width: 420px) {
+  .facts.facts-hero { grid-template-columns: 1fr 1fr; }
+  .facts.facts-hero .fact:last-child { grid-column: span 2; }
+}
