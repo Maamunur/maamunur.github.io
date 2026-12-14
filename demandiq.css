@@ -1,0 +1,68 @@
+/* DemandIQ live demo: page-specific styles (uses the variables in style.css) */
+.dq-controls { padding: 1.2rem 1.5rem 1.3rem; border-bottom: 1px solid var(--line); display: grid; gap: 1rem; }
+.dq-label { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-500); font-weight: 600; margin: 0 0 .5rem; }
+.dq-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.dq-chip { font: inherit; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: var(--radius); padding: .55rem .8rem; text-align: left; line-height: 1.25; transition: border-color .15s ease, background .15s ease; }
+.dq-chip strong { display: block; font-size: .82rem; color: var(--navy-800); }
+.dq-chip span { display: block; font-size: .74rem; color: var(--ink-soft); }
+.dq-chip:hover { border-color: var(--blue-300); background: var(--blue-100); }
+.dq-chip[aria-pressed="true"] { background: var(--navy-800); border-color: var(--navy-800); color: #fff; }
+.dq-chip[aria-pressed="true"] strong, .dq-chip[aria-pressed="true"] span { color: #fff; }
+.dq-chip[aria-pressed="true"] span { opacity: .8; }
+.dq-chip-sm { font-size: .82rem; padding: .45rem .8rem; }
+.dq-chip:focus-visible, .dq-bar:focus-visible, .dq-range:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 2px; }
+
+#dq-chart-fc { position: relative; height: 300px; }
+#dq-chart-inv { position: relative; height: 210px; margin-top: .6rem; }
+#dq-chart-fc svg, #dq-chart-inv svg { display: block; }
+#dq-chart-fc .ax, #dq-chart-inv .ax { font: 11px var(--sans); fill: #5A6676; }
+.dq-model { font-size: .78rem; color: var(--ink-soft); margin: .6rem 0 0; }
+.dq-model code { font-family: var(--sans); color: var(--navy-800); }
+
+.dq-acc { display: grid; gap: .45rem; }
+.dq-bar { font: inherit; cursor: pointer; display: grid; grid-template-columns: 8.5rem 1fr 3.6rem; align-items: center; gap: .6rem; background: none; border: 0; padding: .2rem 0; text-align: left; color: var(--ink); }
+.dq-bar-lab { font-size: .82rem; }
+.dq-bar-lab em { font-style: normal; font-size: .62rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--gold-700); padding: .05rem .35rem; border-radius: 2px; margin-left: .3rem; vertical-align: 1px; }
+.dq-bar-track { height: 14px; background: var(--blue-100); border-radius: 2px; overflow: hidden; }
+.dq-bar-fill { display: block; height: 100%; background: var(--blue-300); transition: width .35s ease; }
+.dq-bar.is-best .dq-bar-fill { background: var(--navy-800); }
+.dq-bar.is-sel .dq-bar-lab { font-weight: 600; color: var(--navy-800); }
+.dq-bar.is-sel .dq-bar-track { box-shadow: 0 0 0 2px var(--gold-500); }
+.dq-bar-val { font-size: .82rem; font-variant-numeric: tabular-nums; text-align: right; }
+.dq-bar:hover .dq-bar-track { box-shadow: 0 0 0 2px var(--blue-300); }
+
+.dq-sliders { display: grid; gap: .8rem; }
+.dq-slider label { display: flex; justify-content: space-between; gap: 1rem; font-size: .82rem; color: var(--ink); margin-bottom: .15rem; }
+.dq-slider output { font-weight: 600; color: var(--navy-800); font-variant-numeric: tabular-nums; }
+.dq-range { width: 100%; accent-color: var(--navy-800); }
+.dq-out { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 1rem; }
+.dq-out div { background: #fff; padding: .7rem .8rem; }
+.dq-out span { display: block; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--blue-500); font-weight: 600; }
+.dq-out strong { font-family: var(--serif); font-size: 1.35rem; color: var(--navy-800); font-variant-numeric: tabular-nums; }
+.dq-out .rag { margin-top: .35rem; }
+.dq-reset { font: inherit; font-size: .78rem; background: none; border: 0; color: var(--blue-500); text-decoration: underline; cursor: pointer; padding: 0; margin-top: .7rem; }
+
+.dq-plan { width: 100%; border-collapse: collapse; font-size: .85rem; margin-top: 1rem; font-variant-numeric: tabular-nums; }
+.dq-plan th, .dq-plan td { padding: .45rem .5rem; border-bottom: 1px solid var(--line); text-align: right; }
+.dq-plan thead th { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--blue-500); font-weight: 600; }
+.dq-plan th[scope="row"], .dq-plan thead th:first-child { text-align: left; font-weight: 500; }
+.dq-plan td.b { font-weight: 600; color: var(--navy-800); background: #FBF8F2; }
+.dq-plan tr.tot th, .dq-plan tr.tot td { border-top: 1px solid var(--navy-800); border-bottom: 0; font-weight: 600; }
+
+.dq-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .76rem; color: var(--ink-soft); margin-top: .4rem; }
+.dq-legend i { display: inline-block; width: 16px; height: 0; border-top: 2px dashed; vertical-align: middle; margin-right: .35rem; }
+.dq-legend b { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: .35rem; }
+.dq-request { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.dq-shot { border: 1px solid var(--line); margin: 1.2rem 0 .5rem; }
+.dq-shot-cap { font-size: .8rem; color: var(--ink-soft); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .dq-out { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dq-bar { grid-template-columns: 7rem 1fr 3.2rem; }
+}
+@media (max-width: 600px) {
+  .dq-controls { padding-inline: 1rem; }
+  #dq-chart-fc { height: 240px; }
+  .dq-chip span { display: none; }
+}

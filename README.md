@@ -1,7 +1,7 @@
 # maamunur.github.io — Executive Portfolio of Md. Mamunur Rashid, PMP
 
 Static website (HTML5, CSS3, vanilla JavaScript) built for free hosting on GitHub Pages.
-No backend, no build step, no paid services, no third-party scripts or trackers.
+No backend, no build step, no paid services. One third-party script: Cloudflare Web Analytics on the home page (cookie-free visitor counts). No other trackers.
 
 **Live address after deployment:** https://maamunur.github.io
 
@@ -25,12 +25,16 @@ Do not make the site public until every box is ticked.
 maamunur.github.io/
 ├── index.html                 Home page (all main sections)
 ├── 404.html                   "Page not found" page
-├── projects/                  Five case-study pages
+├── projects/                  Case-study pages
 │   ├── greenfield-concrete-plant.html
 │   ├── capex-equipment-sourcing.html
 │   ├── freeze-dried-food-plant.html
 │   ├── project-controls-dashboard.html
-│   └── sipoc-process-model.html
+│   ├── sipoc-process-model.html
+│   ├── multi-category-retail-sourcing.html
+│   ├── demandiq-forecasting-tool.html
+│   └── mrp-planning-tool.html     MRP Tool case study
+├── mrp-demo/index.html        MRP Tool live demo (standalone, demo data)
 ├── assets/
 │   ├── css/style.css          All styling (colours at the top)
 │   ├── js/main.js             Mobile menu, section highlight, footer year
