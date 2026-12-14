@@ -172,7 +172,11 @@ section { padding-block: var(--space); }
 @media (max-width: 900px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .metrics { grid-template-columns: 1fr; } }
 /* Fill the last row when the count does not divide evenly */
-@media (min-width: 901px) { .metrics > .metric:last-child:nth-child(3n+2) { grid-column: span 2; } }
+@media (min-width: 901px) {
+  .metrics { grid-template-columns: repeat(6, 1fr); }
+  .metrics > .metric { grid-column: span 2; }
+  .metrics > .metric:nth-child(4):nth-last-child(2), .metrics > .metric:nth-child(5):last-child { grid-column: span 3; }
+}
 @media (min-width: 601px) and (max-width: 900px) { .metrics > .metric:last-child:nth-child(odd) { grid-column: span 2; } }
 
 /* ---------- Expertise ---------- */
