@@ -79,6 +79,9 @@ td.cr{background:var(--red);color:var(--redt);font-weight:700}td.ca{background:v
 @media(min-width:1000px){.grid2.dash{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
 @media(max-width:700px){.bar{position:static}}
 footer{color:var(--muted);font-size:12.5px;padding:0 clamp(16px,4vw,40px) 30px}
+.dash-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:0 clamp(16px,4vw,40px) 18px;padding:14px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+a.req{display:inline-block;background:var(--ink);color:#fff;font-weight:600;font-size:14px;padding:9px 16px;border-radius:6px;text-decoration:none}
+a.req:hover{background:#1d3358}
 </style>
 </head>
 <body>
@@ -175,6 +178,7 @@ footer{color:var(--muted);font-size:12.5px;padding:0 clamp(16px,4vw,40px) 30px}
   <div class="scroll"><table id="tRep"></table></div>
 </section>
 </main>
+<div class="dash-foot"><span>Calculations mirror the MRP Tool workbook (macro-enabled Excel)</span><a class="req" href="mailto:maamunur@gmail.com?subject=MRP%20Tool%20Excel%20file%20request">Request the Excel file</a></div>
 <footer>MRP Tool demo · engine ported line by line from the Excel workbook's formulas and checked against an independent Python MRP (identical results on the demo data and on 40 randomised data sets). Fictional data; no data leaves your browser.</footer>
 <div class="toast" id="toast"></div>
 
