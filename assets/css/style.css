@@ -816,3 +816,16 @@ section { padding-block: var(--space); }
   .facts.facts-hero { grid-template-columns: 1fr 1fr; }
   .facts.facts-hero .fact:last-child { grid-column: span 2; }
 }
+
+/* ---------- Projects: 3 featured procurement cases + compact "More work" (Dec 2026) ---------- */
+.projects.featured { grid-template-columns: repeat(3, 1fr); }
+.projects.featured .project-card { border-top: 3px solid var(--gold-500); }
+.projects.featured .project-card:last-child:nth-child(odd) { grid-column: auto; }
+@media (max-width: 1000px) { .projects.featured { grid-template-columns: 1fr 1fr; } .projects.featured .project-card:last-child { grid-column: 1 / -1; } }
+@media (max-width: 800px) { .projects.featured { grid-template-columns: 1fr; } }
+.more-work { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.more-work a { display: block; height: 100%; background: #fff; padding: 1rem 1.1rem; text-decoration: none; color: var(--navy-800); }
+.more-work a:hover { background: var(--paper-2); }
+.more-work strong { display: block; font-size: .95rem; font-weight: 600; line-height: 1.35; }
+.more-work span { display: block; margin-top: .3rem; font-size: .78rem; color: var(--ink-soft); }
+.more-work a::after { content: "→"; display: block; margin-top: .4rem; color: var(--gold-700); font-size: .85rem; }
