@@ -843,21 +843,34 @@ section { padding-block: var(--space); }
 /* Four achievement cards: two per row */
 @media (min-width: 901px) { .metrics > .metric:first-child:nth-last-child(4), .metrics > .metric:first-child:nth-last-child(4) ~ .metric { grid-column: span 3; } }
 
-/* ---------- Project progress on home cards (Dec 2026) ---------- */
-.stage { margin: .3rem 0 1.1rem; }
-.stage p, .stage ol, .stage ul { margin: 0; padding: 0; list-style: none; }
-.project-card .stage-top, .more-work .stage-top { font-size: .64rem; line-height: 1.3; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-700); margin: 0 0 .55rem; }
-.project-card .stage-now, .more-work .stage-now { font-size: .9rem; line-height: 1.35; font-weight: 600; color: var(--navy-800); display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
-.stage-now em { font-style: normal; font-size: .6rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--navy-800); padding: .2rem .45rem; border-radius: 2px; }
-.project-card .stage-next, .more-work .stage-next { font-size: .78rem; color: var(--ink-soft); margin-top: .3rem; }
-.more-work .stage span, .more-work .stage b { margin: 0; font-size: inherit; color: inherit; display: inline; }
-.stage-dots { display: flex; align-items: center; margin: .2rem 0 .8rem !important; }
-.stage-dots li { flex: 1; display: flex; align-items: center; }
-.stage-dots li:not(:last-child)::after { content: ""; flex: 1; height: 2px; background: #E3E8EE; }
-.stage-dots li.d::after { background: var(--gold-500); }
-.stage-dots li:last-child { flex: none; }
-.stage .stage-dots span { flex: none; width: 20px; height: 20px; margin: 0; border-radius: 50%; display: grid; place-items: center; font-size: .6rem; line-height: 1; font-weight: 700; color: var(--ink-soft); background: #fff; border: 1.5px solid #CFD7E0; }
-.stage .stage-dots .d span { background: var(--gold-500); border-color: var(--gold-500); color: #fff; font-size: 0; }
-.stage .stage-dots .d span::before { content: "✓"; font-size: .62rem; }
-.stage .stage-dots .n span { width: 26px; height: 26px; background: var(--navy-800); border-color: var(--navy-800); color: #fff; font-size: .7rem; box-shadow: 0 0 0 4px rgba(176,141,87,.28); }
-@media (prefers-reduced-motion: no-preference) { .stage .stage-dots .n span { animation: rail-pulse 2.2s ease-in-out infinite; } }
+/* ---------- Project process stepper on flagship projects (Dec 2026) ---------- */
+.proc { margin: 1.4rem 0 1.6rem; padding: 1.3rem 1.4rem 1.2rem; background: var(--paper-2, #F6F8FA); border: 1px solid var(--line); border-radius: 6px; }
+.proc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.2rem; }
+.project-card .proc-title { margin: 0; max-width: none; font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-700); }
+.project-card .proc-count { margin: 0; max-width: none; font-size: .8rem; color: var(--ink-soft); }
+.proc-count b { font-family: var(--serif, Georgia), serif; font-size: 1.25rem; color: var(--navy-800); }
+.proc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.proc li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .55rem; padding: 0 .2rem; }
+.proc li::before { content: ""; position: absolute; top: 15px; right: 50%; width: 100%; height: 3px; background: #DDE3EA; z-index: 0; }
+.proc li:first-child::before { display: none; }
+.proc li.d::before, .proc li.n::before { background: var(--gold-500); }
+.proc .pc { position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 700; color: var(--ink-soft); background: #fff; border: 2px solid #CFD7E0; }
+.proc .d .pc { background: var(--gold-500); border-color: var(--gold-500); color: transparent; }
+.proc .d .pc::after { content: ""; position: absolute; width: 9px; height: 5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg); margin-top: -2px; }
+.proc .n .pc { width: 38px; height: 38px; margin-top: -3px; background: var(--navy-800); border-color: var(--navy-800); color: #fff; font-size: .9rem; box-shadow: 0 0 0 5px rgba(176,141,87,.25); }
+.proc .pl { font-size: .76rem; line-height: 1.3; color: var(--ink-soft); }
+.proc .d .pl { color: var(--navy-800); }
+.proc .n .pl { color: var(--navy-800); font-weight: 700; font-size: .82rem; }
+.proc .pl em { display: table; margin: .35rem auto 0; font-style: normal; font-size: .58rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--navy-800); padding: .18rem .45rem; border-radius: 2px; }
+@media (prefers-reduced-motion: no-preference) { .proc .n .pc { animation: proc-pulse 2.2s ease-in-out infinite; } @keyframes proc-pulse { 50% { box-shadow: 0 0 0 9px rgba(176,141,87,.1); } } }
+@media (max-width: 760px) {
+  .proc { padding: 1.1rem 1rem; }
+  .proc ol { grid-template-columns: 1fr; }
+  .proc li { flex-direction: row; align-items: center; text-align: left; gap: .9rem; padding: 0 0 1rem; }
+  .proc li:last-child { padding-bottom: 0; }
+  .proc li::before { top: auto; bottom: calc(100% - 16px); right: auto; left: 15px; width: 3px; height: calc(100% + 0px); }
+  .proc li.n::before { left: 15px; }
+  .proc .n .pc { margin: 0 -3px; }
+  .proc .pl em { display: inline-block; margin: 0 0 0 .5rem; vertical-align: 1px; }
+}
+.proc-head p { flex: none; } .project-card .proc-count { margin-left: auto; }
