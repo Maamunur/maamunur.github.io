@@ -843,15 +843,21 @@ section { padding-block: var(--space); }
 /* Four achievement cards: two per row */
 @media (min-width: 901px) { .metrics > .metric:first-child:nth-last-child(4), .metrics > .metric:first-child:nth-last-child(4) ~ .metric { grid-column: span 3; } }
 
-/* ---------- Current-stage meter on project cards (Dec 2026) ---------- */
-.stage { margin: .2rem 0 1rem; }
-.project-card .stage-top, .more-work .stage-top { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin: 0 0 .4rem; font-size: .66rem; line-height: 1.3; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-700); }
-.project-card .stage-top span, .more-work .stage-top span { display: inline; margin: 0; font-size: inherit; color: inherit; white-space: nowrap; }
-.stage-top b { font-weight: 600; letter-spacing: .04em; color: var(--ink-soft); white-space: nowrap; }
-.project-card .stage-bar, .more-work .stage-bar { display: flex; gap: 3px; margin: 0; }
-.stage-bar i { flex: 1; height: 6px; border-radius: 2px; background: var(--line); }
-.stage-bar i.d { background: var(--gold-500); }
-.stage-bar i.n { background: var(--navy-800); }
-.project-card .stage-now, .more-work .stage-now { margin: .45rem 0 0; font-size: .85rem; line-height: 1.35; font-weight: 600; color: var(--navy-800); }
-.stage-now::before { content: "Now: "; font-weight: 400; color: var(--ink-soft); }
-.more-work .stage { margin: .6rem 0 0; }
+/* ---------- Project progress on home cards (Dec 2026) ---------- */
+.stage { margin: .3rem 0 1.1rem; }
+.stage p, .stage ol, .stage ul { margin: 0; padding: 0; list-style: none; }
+.project-card .stage-top, .more-work .stage-top { font-size: .64rem; line-height: 1.3; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-700); margin: 0 0 .55rem; }
+.project-card .stage-now, .more-work .stage-now { font-size: .9rem; line-height: 1.35; font-weight: 600; color: var(--navy-800); display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.stage-now em { font-style: normal; font-size: .6rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--navy-800); padding: .2rem .45rem; border-radius: 2px; }
+.project-card .stage-next, .more-work .stage-next { font-size: .78rem; color: var(--ink-soft); margin-top: .3rem; }
+.more-work .stage span, .more-work .stage b { margin: 0; font-size: inherit; color: inherit; display: inline; }
+.stage-dots { display: flex; align-items: center; margin: .2rem 0 .8rem !important; }
+.stage-dots li { flex: 1; display: flex; align-items: center; }
+.stage-dots li:not(:last-child)::after { content: ""; flex: 1; height: 2px; background: #E3E8EE; }
+.stage-dots li.d::after { background: var(--gold-500); }
+.stage-dots li:last-child { flex: none; }
+.stage .stage-dots span { flex: none; width: 20px; height: 20px; margin: 0; border-radius: 50%; display: grid; place-items: center; font-size: .6rem; line-height: 1; font-weight: 700; color: var(--ink-soft); background: #fff; border: 1.5px solid #CFD7E0; }
+.stage .stage-dots .d span { background: var(--gold-500); border-color: var(--gold-500); color: #fff; font-size: 0; }
+.stage .stage-dots .d span::before { content: "✓"; font-size: .62rem; }
+.stage .stage-dots .n span { width: 26px; height: 26px; background: var(--navy-800); border-color: var(--navy-800); color: #fff; font-size: .7rem; box-shadow: 0 0 0 4px rgba(176,141,87,.28); }
+@media (prefers-reduced-motion: no-preference) { .stage .stage-dots .n span { animation: rail-pulse 2.2s ease-in-out infinite; } }
