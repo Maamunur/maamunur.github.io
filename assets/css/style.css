@@ -874,3 +874,4 @@ section { padding-block: var(--space); }
   .proc .pl em { display: inline-block; margin: 0 0 0 .5rem; vertical-align: 1px; }
 }
 .proc-head p { flex: none; } .project-card .proc-count { margin-left: auto; }
+@media (max-width: 760px) { .proc-head { flex-wrap: wrap; } .project-card .proc-count { margin-left: 0; } }
