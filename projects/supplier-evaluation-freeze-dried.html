@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261217-5">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261217-6">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +56,7 @@
 
     <div class="case-body">
       <div class="wrap">
-        <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#why">Why a framework</a></li><li><a href="#stages">Four stages</a></li><li><a href="#criteria">Criteria and weights</a></li><li><a href="#gate">Mandatory gate</a></li><li><a href="#scoring">Scoring rules</a></li><li><a href="#visit">Factory visit</a></li><li><a href="#tco">Cost of ownership</a></li><li><a href="#demo">Worked example</a></li></ul></nav>
+        <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#why">Why a framework</a></li><li><a href="#stages">Four stages</a></li><li><a href="#criteria">Criteria and weights</a></li><li><a href="#gate">Mandatory gate</a></li><li><a href="#scoring">Scoring rules</a></li><li><a href="#visit">Factory visit</a></li><li><a href="#tco">Cost of ownership</a></li><li><a href="#demo">Worked example</a></li><li><a href="#try">Live demo</a></li></ul></nav>
         <article class="prose">
 
 <div class="note-box"><strong>Framework built for the project; example is illustrative.</strong> The method, criteria and weights are the framework I built for the project. The worked example uses demo values for five anonymous bidders, with costs shown as an index. No real supplier names, prices or bid data are published, and the actual selection is still in progress.</div>
@@ -97,6 +97,10 @@
 <div class="table-scroll"><table><caption class="sr-only">Five bidders through gate, technical score, factory visit and cost</caption><thead><tr class="xl-cols"><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><th scope="col"><span class="xl-n">1</span>Metric</th><th scope="col" class="win">Supplier A</th><th scope="col">Supplier B</th><th scope="col">Supplier C</th><th scope="col">Supplier D</th><th scope="col">Supplier E</th></tr></thead><tbody><tr><th scope="row"><span class="xl-n">2</span>Stage 1 · Mandatory gate</th><td class="win">Pass</td><td>Pass</td><td><b class="x">Excluded</b></td><td>Pass</td><td>Pass</td></tr><tr><th scope="row"><span class="xl-n">3</span>Stage 2 · Technical score (of 75)</th><td class="win">61.4 (82%)</td><td>53.6 (71%)</td><td>—</td><td>42.0 (56%)</td><td>59.2 (79%)</td></tr><tr><th scope="row"><span class="xl-n">4</span>Opens cost envelope? (≥ 70%)</th><td class="win">Yes</td><td>Yes</td><td>—</td><td><b class="x">No</b></td><td>Yes</td></tr><tr><th scope="row"><span class="xl-n">5</span>Stage 3 · Factory visit</th><td class="win">86%</td><td>64%</td><td>—</td><td>—</td><td><b class="x">Failed</b>: steel grade (G4)</td></tr><tr><th scope="row"><span class="xl-n">6</span>Landed cost (index, B = 100)</th><td class="win">109.5</td><td><b>100</b></td><td>114.5</td><td><b>91.7</b></td><td>104.8</td></tr><tr><th scope="row"><span class="xl-n">7</span>10-year TCO (index, A = 100)</th><td class="win"><b>100</b></td><td>119.1</td><td>99.3</td><td>103.7</td><td><b>96.5</b></td></tr><tr><th scope="row"><span class="xl-n">8</span>Stage 4 · Cost score (of 25)</th><td class="win">24.1</td><td>21.5</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><span class="xl-n">9</span>Total score (of 100)</th><td class="win"><b>85.5</b></td><td>75.1</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><span class="xl-n">10</span>Rank</th><td class="win"><b>1 · Selected</b></td><td>2</td><td>Out at gate</td><td>Out at technical</td><td>Out at visit</td></tr></tbody></table></div>
 <div class="xl-result"><span>Recommended supplier</span><strong>Supplier A</strong><em>Lead of 10.5 points · same winner when 5 points move between technology and cost</em></div>
 </div>
+<h3 id="try">Try it: live demo</h3>
+<p>The same workbook logic runs below. Change a score, a gate or visit result, or a cost, and the ranking and recommendation update. Values are illustrative; costs are an index (Supplier B&rsquo;s landed cost = 100). Try failing Supplier A at the factory visit, or tick Supplier Bor ticking Supplier B&rsquo;s energy guarantee.rsquo;s energy guarantee on the Cost sheet and watch the gap close.</p>
+<div class="xl-demo xl-live" id="se-demo" data-tab="Technical"><noscript><p>The live demo needs JavaScript. The table above shows the same result.</p></noscript></div>
+<p class="sr-only" id="se-demo-live" aria-live="polite"></p>
 <p><strong>What the example shows.</strong> The lowest price did not win, and neither did the lowest cost of ownership:</p>
 <ul>
 <li><strong>Supplier D</strong> had the lowest landed cost but scored only 56% on the technical criteria, so its cost envelope was never opened.</li>
@@ -126,5 +130,6 @@
     </div>
   </footer>
   <script src="../assets/js/main.js?v=20261208-2" defer></script>
+  <script src="../assets/js/supplier-eval-demo.js?v=20261217-6" defer></script>
 </body>
 </html>

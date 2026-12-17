@@ -973,3 +973,17 @@ section { padding-block: var(--space); }
 @media (max-width: 640px) { .fn li { grid-template-columns: 1fr; gap: .3rem; padding-bottom: .5rem; border-bottom: 1px solid rgba(255,255,255,.08); } .fn-bar { width: auto; } .fn li:last-child { border-bottom: 0; } }
 .prose .fn-foot { color: #DCE4EE; } .prose .fn-head p { color: #D9C29A; } .prose .fn-head p:last-child { color: #C9D4E2; }
 .xl-n { color: #5F6B78; } .xl-result span, .xl-demo tr.xl-cols th { color: #4F5B68; }
+/* Live demo controls */
+.xl-live .xl-tabs button { font: inherit; font-size: .74rem; padding: .2rem .6rem; border: 0; border-radius: 3px; background: rgba(255,255,255,.14); color: #fff; cursor: pointer; }
+.xl-live .xl-tabs button.on { background: #fff; color: #1D6F42; font-weight: 700; }
+.xl-live .xl-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.xl-live table { table-layout: auto; min-width: 680px; }
+.xl-live tbody th { width: 34%; }
+.xl-live input[type="number"] { width: 4.6rem; padding: .25rem .35rem; font: inherit; font-size: .85rem; text-align: center; color: #0000FF; background: #FFF2CC; border: 1px solid #D9C27A; border-radius: 3px; }
+.xl-live select { font: inherit; font-size: .85rem; padding: .2rem .3rem; color: #0000FF; background: #FFF2CC; border: 1px solid #D9C27A; border-radius: 3px; }
+.xl-live input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: #1D6F42; }
+.xl-live .xl-sep th { background: #E9EDF1; text-align: left; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #4F5B68; padding: .3rem .6rem; }
+.xl-live .ok { color: #1D6F42; }
+.xl-result .x { color: #A23B2A; }
+.xl-reset { margin-left: auto; font: inherit; font-size: .8rem; font-weight: 600; padding: .35rem .8rem; border-radius: 4px; border: 1px solid #1D6F42; background: #fff; color: #1D6F42; cursor: pointer; }
+.xl-reset:hover { background: #E8F3EC; }
