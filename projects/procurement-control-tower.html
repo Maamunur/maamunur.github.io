@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAPEX Procurement Control Tower | Md. Mamunur Rashid, PMP</title>
+  <meta name="description" content="Deep dive: an Excel control tower for the capital procurement of a greenfield food plant: back-scheduled package milestones, forecast plant-ready date, RAG watchlist and cost forecast.">
+  <meta name="author" content="Md. Mamunur Rashid">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="canonical" href="https://maamunur.github.io/projects/procurement-control-tower.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Md. Mamunur Rashid, PMP">
+  <meta property="og:title" content="CAPEX Procurement Control Tower — Deep Dive">
+  <meta property="og:description" content="Deep dive: an Excel control tower for the capital procurement of a greenfield food plant: back-scheduled package milestones, forecast plant-ready date, RAG watchlist and cost forecast.">
+  <meta property="og:url" content="https://maamunur.github.io/projects/procurement-control-tower.html">
+  <meta property="og:image" content="https://maamunur.github.io/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261217-8">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="Md. Mamunur Rashid — home">
+        <span class="brand-mark brand-logo" aria-hidden="true"><img src="../assets/img/logo-mr.svg" alt="" width="42" height="42"></span>
+        <span class="brand-name">Md. Mamunur Rashid<small>Procurement &middot; Sourcing &middot; Supply Chain</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#career">Experience</a></li>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#credentials">Credentials</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+          <li><a class="btn btn-sm" href="../assets/cv/Md_Mamunur_Rashid_CV.pdf" download>Download CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <p class="crumb"><a href="../index.html#projects">← All case studies</a><span class="crumb-sep" aria-hidden="true">·</span><a href="freeze-dried-food-plant.html">Part of: Freeze-dried fruits &amp; vegetables plant</a></p>
+        <p class="eyebrow">Deep dive · Freeze-dried fruits plant</p>
+        <h1 id="case-title">CAPEX Procurement Control Tower</h1>
+        <p class="sub">One workbook that answers the questions an owner asks every week: which purchases are on track, which one is putting the plant&rsquo;s start-up date at risk, and what the capital budget will finally cost.</p>
+        <div class="case-meta"><div><span>Context</span><strong>Greenfield plant, 12 packages</strong></div><div><span>Format</span><strong>Excel control workbook</strong></div><div><span>Year</span><strong>2026</strong></div><div><span>Status</span><strong>In use on the project</strong></div></div>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <div class="wrap">
+        <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#what">What it controls</a></li><li><a href="#how">How it works</a></li><li><a href="#demo">Live demo</a></li><li><a href="#learn">What it shows</a></li></ul></nav>
+        <article class="prose">
+
+<div class="tldr" role="group" aria-label="In 30 seconds">
+<p class="tldr-k">In 30 seconds</p>
+<ul>
+<li><strong>Problem:</strong> a new plant cannot start until every critical purchase is delivered and installed, and one late import can hold up the whole project.</li>
+<li><strong>What I built:</strong> an Excel control tower that back-schedules every package from its need-by date, forecasts delivery from actual progress and rolls it up into a plant-ready date and a cost forecast.</li>
+<li><strong>Why it matters:</strong> slippage shows up weeks before it bites, with the package that drives the date named on page one.</li>
+</ul>
+</div>
+<div class="role-box"><p class="tldr-k">My role</p><p>I designed and built the workbook and maintain it on the project: package register, procurement schedule, cost control and dashboard. I update the status date, actual milestone dates and award values as the project moves, and the dashboard recalculates. The demo below runs the same logic on illustrative data.</p></div>
+
+<div class="note-box"><strong>Actual tool in use; demo data.</strong> Package names are generic, time is shown in project months, and money as an index (total budget = 100). No real dates, budgets, suppliers or financing details are published.</div>
+
+<section id="what"><h2>What it controls</h2>
+<ol class="phases"><li><div><strong>Package register</strong>Twelve purchases, import or local, each with an owner, budget, lead time, install time and a need-by month. Critical packages are flagged.</div></li><li><div><strong>Procurement schedule</strong>Thirteen milestones per package, from purchase request to installed, with planned, actual and forecast dates.</div></li><li><div><strong>Cost control</strong>Budget, award value, forecast at completion, commitment, FX impact on USD contracts, and payments.</div></li><li><div><strong>Dashboard</strong>Plant-ready forecast against target, RAG counts, pipeline by stage, cost position and a watchlist sorted by urgency.</div></li></ol></section>
+
+<section id="how"><h2>How it works</h2>
+<ul>
+<li><strong>Back-scheduling.</strong> Each package is planned backwards from its need-by date using standard stage durations and its own lead time, so every milestone shows the latest date it can happen without delaying delivery. Local packages skip shipping, port and customs.</li>
+<li><strong>Forecast from actuals.</strong> Once a milestone is reached, the remaining stages are chained forward from that date at the earliest, so a late award moves every later milestone at once.</li>
+<li><strong>Days in hand and RAG.</strong> Slack before the need-by date is lost: red below zero, amber below 14 days, green otherwise.</li>
+<li><strong>Plant ready.</strong> The latest forecast installation among critical packages, plus the commissioning period, compared with the target month. The package that sets the date is named.</li>
+<li><strong>Cost.</strong> Forecast at completion uses the award value once awarded, otherwise the budget; commitment starts when the PO or contract is signed; USD awards are re-valued at the current exchange rate.</li>
+</ul></section>
+
+<section id="demo"><h2>Live demo <span class="status status-illustrative">Illustrative data</span></h2>
+<p><strong>Try it.</strong> Open the Schedule sheet and slip the core processing equipment by 30 days, or expedite it by 14, and watch the plant-ready date and RAG change. On the Cost sheet, move the exchange rate or enter award values.</p>
+<div class="xl-demo xl-live pct" id="pct-demo"><noscript><p>The live demo needs JavaScript.</p></noscript></div>
+<p class="sr-only" id="pct-demo-live" aria-live="polite"></p>
+</section>
+
+<section id="learn"><h2>What the demo shows</h2>
+<ul>
+<li><strong>One package sets the date.</strong> At Month 6 the core processing equipment is evaluated but not yet awarded. It is already behind its latest award date, and it alone pulls the plant-ready forecast to within five days of target.</li>
+<li><strong>Amber is an early warning, not a failure.</strong> Utilities and civil works still have days in hand, but too few to absorb a late bid; that is the point to chase, not after delivery slips.</li>
+<li><strong>Cost and time are read together.</strong> A package can be on budget and still put start-up at risk, and a FX move can raise the forecast cost without any change in scope.</li>
+</ul>
+<p><strong>Skills used:</strong> procurement planning, back-scheduling, expediting, cost control (EAC, commitment, FX), risk-based reporting, Excel modelling.</p></section>
+
+<div class="cta-box"><p><strong>Want to see the real workbook?</strong> I can walk you through it and how I use it on the project in an interview.</p><p class="cta-actions"><a class="btn" href="../assets/cv/Md_Mamunur_Rashid_CV.pdf" download>Download CV</a> <a class="btn btn-ghost" href="../index.html#contact">Contact me</a></p></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="next-case">
+      <div class="wrap">
+        <a href="freeze-dried-food-plant.html">← Back to the freeze-dried plant</a>
+        <a class="btn" href="supplier-evaluation-freeze-dried.html">Previous deep dive: Supplier evaluation</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Md. Mamunur Rashid</span>
+      <span>Figures are from personal records. Confidential company and supplier details are withheld.</span>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js?v=20261208-2" defer></script>
+  <script src="../assets/js/procurement-control-demo.js?v=20261217-8" defer></script>
+</body>
+</html>
