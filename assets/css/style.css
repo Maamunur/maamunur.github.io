@@ -1051,3 +1051,9 @@ main .principle h3, main .tl-date, main .tldr-k, main .xl-result, main .sc-table
 main .flagship-label, main .proc li { text-align: center; }
 @media (max-width: 760px) { main .proc li { text-align: left; } }
 @media (max-width: 900px) { .deep-dives.dd-3, .deep-dives.dd-2, .deep-dives.dd-1 { grid-template-columns: minmax(0, 1fr); } }
+
+/* More work as cards with Excel badge (Dec 2026) */
+.more-cards .project-card.deep { background: #fff; display: flex; flex-direction: column; }
+.more-cards .project-card.deep .more { margin-top: auto; }
+.xl-badge { display: inline-flex; align-items: center; gap: .45rem; align-self: flex-start; margin: .2rem 0 1rem; padding: .3rem .65rem; border-radius: 3px; background: #E8F3EC; border: 1px solid #B9DBC6; color: #17603A; font-size: .74rem; font-weight: 600; letter-spacing: .02em; }
+.xl-badge svg { width: 14px; height: 14px; fill: none; stroke: #1D6F42; stroke-width: 1.6; stroke-linecap: round; }
