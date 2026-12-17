@@ -875,3 +875,45 @@ section { padding-block: var(--space); }
 }
 .proc-head p { flex: none; } .project-card .proc-count { margin-left: auto; }
 @media (max-width: 760px) { .proc-head { flex-wrap: wrap; } .project-card .proc-count { margin-left: 0; } }
+
+/* ---- 01.4 Capacity plan deep dive (17 Dec 2026) ---- */
+.family ol { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .family ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .family ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.deep-dives.dd-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.flagship .deep-dives.dd-4::before { left: 12.5%; right: 12.5%; }
+@media (max-width: 1100px) and (min-width: 901px) { .deep-dives.dd-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flagship .deep-dives.dd-4::before, .flagship .dd-4 .project-card.deep::before { display: none; } .flagship .deep-dives.dd-4 { padding-top: 0; } }
+@media (max-width: 900px) { .deep-dives.dd-4 { grid-template-columns: 1fr; } .flagship .deep-dives.dd-4::before { left: 10px; right: auto; } }
+.cap-chart svg { display: block; overflow: visible; }
+.cap-chart rect[tabindex]:focus { outline: 2px solid var(--gold-500); outline-offset: -2px; }
+.cap-controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-end; margin: .4rem 0 1.2rem; }
+.cap-ctl { display: flex; flex-direction: column; gap: .45rem; font-size: .8rem; color: var(--ink-soft); border: 0; padding: 0; margin: 0; min-width: 200px; }
+.cap-ctl legend, .cap-ctl > span { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-500); font-weight: 600; padding: 0; margin-bottom: .45rem; }
+.cap-ctl > span { margin-bottom: 0; }
+.cap-ctl output { color: var(--navy-800); font-size: .85rem; letter-spacing: 0; margin-left: .3rem; }
+.cap-ctl input[type="range"] { width: 220px; accent-color: var(--navy-800); }
+.cap-ctl select { font: inherit; font-size: .88rem; color: var(--ink); padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+.cap-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.cap-seg label { position: relative; }
+.cap-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.cap-seg span { display: block; padding: .45rem .9rem; font-size: .85rem; color: var(--ink); background: #fff; }
+.cap-seg label + label span { border-left: 1px solid var(--line); }
+.cap-seg input:checked + span { background: var(--navy-800); color: #fff; }
+.cap-seg input:focus-visible + span { outline: 2px solid var(--gold-500); outline-offset: -2px; }
+.cap-years { display: grid; gap: .5rem; }
+.cap-year { display: grid; grid-template-columns: 4.5rem 3.5rem 1fr 5.2rem; align-items: center; gap: .8rem; font-size: .88rem; }
+.cy-y { color: var(--ink-soft); }
+.cy-v { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; color: var(--navy-800); text-align: right; }
+.cy-bar { position: relative; height: 12px; background: var(--paper-2); border-radius: 2px; }
+.cy-bar b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; background: #2E6B3A; transition: width .25s ease; }
+.cap-amber .cy-bar b { background: #C08A2B; }
+.cap-red .cy-bar b { background: #A23B2A; }
+.cy-bar i { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--navy-800); }
+.cap-year .rag { justify-self: start; }
+.cap-verdict { font-size: .88rem; color: var(--ink); margin: 1rem 0 0; padding-top: .8rem; border-top: 1px solid var(--line); }
+@media (max-width: 600px) { .cap-year { grid-template-columns: 3.8rem 3rem 1fr; } .cap-year .rag { display: none; } .cap-ctl input[type="range"] { width: 100%; } .cap-ctl { min-width: 0; width: 100%; } }
+.family li { display: flex; } .family li > a { flex: 1; }
+.cap-seg { align-self: flex-start; }
+.cap-chart text { font-family: var(--sans); }
+#whatif { background: linear-gradient(180deg, #FBF8F2 0, #fff 120px); }
+.cap-controls { align-items: flex-start; }
