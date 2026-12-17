@@ -1084,3 +1084,6 @@ main .shg p, main .shg li { text-align: left; hyphens: manual; -webkit-hyphens: 
 .deep-dives .project-card.deep .status { white-space: normal; text-align: left; }
 main .deep-dives .project-card.deep p { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
 @media (max-width: 640px) { .shg-ks { order: 1; } .shg-ki { order: 2; } .shg-mo { order: 3; } }
+.prose .shg-q li.shg-top { background: var(--gold-700); color: #fff; font-weight: 600; }
+.prose .shg-mc li.shg-top { background: #E6CE9E; color: #0B1F3A; }
+.prose .shg-foot { font-size: .84rem; color: var(--ink-soft); margin-top: .4rem; }
