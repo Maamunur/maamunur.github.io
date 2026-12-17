@@ -925,3 +925,6 @@ section { padding-block: var(--space); }
 .deep-dives.dd-1 { grid-template-columns: minmax(0, 360px); justify-content: center; }
 .flagship .deep-dives.dd-1::before { display: none; }
 @media (max-width: 900px) { .deep-dives.dd-1 { grid-template-columns: 1fr; } .flagship .deep-dives.dd-1 { padding-left: 0; } .flagship .dd-1 .project-card.deep::before { display: none; } }
+.deep-dives.dd-2 { grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; }
+.flagship .deep-dives.dd-2::before { left: calc(50% - 180px - .5rem); right: calc(50% - 180px - .5rem); }
+@media (max-width: 900px) { .deep-dives.dd-2 { grid-template-columns: 1fr; } .flagship .deep-dives.dd-2::before { left: 10px; right: auto; } }
