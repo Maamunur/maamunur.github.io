@@ -921,3 +921,7 @@ section { padding-block: var(--space); }
 /* Freeze-dried SIPOC (17 Dec 2026) */
 .status-planned { background: #F3F6FA; color: var(--navy-700); border: 1px dashed var(--navy-700); }
 .sipoc, .sipoc li { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+/* Single deep dive under a flagship (Dec 2026) */
+.deep-dives.dd-1 { grid-template-columns: minmax(0, 360px); justify-content: center; }
+.flagship .deep-dives.dd-1::before { display: none; }
+@media (max-width: 900px) { .deep-dives.dd-1 { grid-template-columns: 1fr; } .flagship .deep-dives.dd-1 { padding-left: 0; } .flagship .dd-1 .project-card.deep::before { display: none; } }
