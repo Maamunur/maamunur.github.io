@@ -1038,3 +1038,16 @@ section { padding-block: var(--space); }
 @media (min-width: 1180px) { .xl-live.pct { margin-right: -13rem; } }
 .pct table { min-width: 760px; font-size: .84rem; }
 .pct tbody th { min-width: 11rem; }
+
+/* ---------- Justified running text (Dec 2026) ---------- */
+main p, main li { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+/* keep UI components, labels, tables and narrow columns unjustified */
+main .eyebrow, main .crumb, main .rail li, main .proc li, main .proc p, main .fn li, main .fn p,
+main .skill-tags li, main .more-work li, main .legend, main .toc li, main .toc p, main .facts p, main .fact,
+main .sp-list li, main .sp-steps li, main .sp-req li, main .sp-boundary div, main .sipoc li,
+main .xl-demo p, main .xl-demo li, main .pct li, main .pct-kpi, main .cred-list li, main .metric .meta,
+main .flagship-label, main .group-label, main .project-card .top, main .cta-actions, main .proc-head p,
+main .principle h3, main .tl-date, main .tldr-k, main .xl-result, main .sc-table, main .cap-years { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+main .flagship-label, main .proc li { text-align: center; }
+@media (max-width: 760px) { main .proc li { text-align: left; } }
+@media (max-width: 900px) { .deep-dives.dd-3, .deep-dives.dd-2, .deep-dives.dd-1 { grid-template-columns: minmax(0, 1fr); } }

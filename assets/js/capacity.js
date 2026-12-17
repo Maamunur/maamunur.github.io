@@ -78,7 +78,7 @@
       lbl.textContent = pct(load * 100) + ' load';
       var xl = el('text', { x: cx, y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: C.axis }, svg);
       xl.textContent = yr;
-      var hit = el('rect', { x: m.l + gw * i, y: m.t, width: gw, height: ph, fill: 'transparent', tabindex: 0,
+      var hit = el('rect', { x: m.l + gw * i, y: m.t, width: gw, height: ph, fill: 'transparent', tabindex: 0, role: 'img',
         'aria-label': yr + ': demand ' + DEMAND[i] + '%, capacity ' + pct(base.eff) + ', load ' + pct(load * 100) }, svg);
       var html = '<strong>' + yr + '</strong><span><i style="background:' + C.dem + '"></i>Demand ' + DEMAND[i] + '%</span>' +
         '<span><i style="background:' + C.cap + '"></i>Effective capacity ' + pct(base.eff) + '</span>' +
