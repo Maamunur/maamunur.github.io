@@ -987,3 +987,20 @@ section { padding-block: var(--space); }
 .xl-result .x { color: #A23B2A; }
 .xl-reset { margin-left: auto; font: inherit; font-size: .8rem; font-weight: 600; padding: .35rem .8rem; border-radius: 4px; border: 1px solid #1D6F42; background: #fff; color: #1D6F42; cursor: pointer; }
 .xl-reset:hover { background: #E8F3EC; }
+/* Recruiter-friendly blocks (supplier evaluation) */
+.tldr, .role-box { margin: 0 0 1.2rem; padding: 1.1rem 1.2rem; border-radius: 6px; }
+.tldr { background: #FBF6EE; border: 1px solid var(--gold-300); }
+.role-box { background: #F3F6FA; border-left: 4px solid var(--navy-800); }
+.tldr-k { margin: 0 0 .5rem; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--gold-700); }
+.role-box .tldr-k { color: var(--navy-700); }
+.tldr ul { margin: 0; padding-left: 1.1rem; }
+.tldr li { margin: .3rem 0; }
+.role-box p:last-child { margin: 0; }
+.more-box { margin: .6rem 0 0; border: 1px solid var(--line); border-radius: 6px; padding: .2rem .9rem; }
+.more-box summary { cursor: pointer; font-weight: 600; color: var(--navy-800); padding: .6rem 0; }
+.cta-box { margin: 2.4rem 0 0; padding: 1.3rem 1.4rem; border-radius: 8px; background: linear-gradient(160deg, #0B1F3A, #12305A); color: #fff; }
+.prose .cta-box p { color: #DCE4EE; margin: 0 0 .8rem; }
+.prose .cta-box strong { color: #fff; }
+.cta-box .cta-actions { margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.cta-box .btn { background: #fff; color: #0B1F3A; }
+.cta-box .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }

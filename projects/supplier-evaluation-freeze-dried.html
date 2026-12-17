@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261217-6">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261217-7">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -56,11 +56,20 @@
 
     <div class="case-body">
       <div class="wrap">
-        <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#why">Why a framework</a></li><li><a href="#stages">Four stages</a></li><li><a href="#criteria">Criteria and weights</a></li><li><a href="#gate">Mandatory gate</a></li><li><a href="#scoring">Scoring rules</a></li><li><a href="#visit">Factory visit</a></li><li><a href="#tco">Cost of ownership</a></li><li><a href="#demo">Worked example</a></li><li><a href="#try">Live demo</a></li></ul></nav>
+        <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#why">Why a framework</a></li><li><a href="#stages">Four stages</a></li><li><a href="#criteria">Criteria and weights</a></li><li><a href="#gate">Mandatory gate</a></li><li><a href="#scoring">Scoring rules</a></li><li><a href="#visit">Factory visit</a></li><li><a href="#tco">Cost of ownership</a></li><li><a href="#demo">Live demo</a></li></ul></nav>
         <article class="prose">
 
 <div class="note-box"><strong>Framework built for the project; example is illustrative.</strong> The method, criteria and weights are the framework I built for the project. The worked example uses demo values for five anonymous bidders, with costs shown as an index. No real supplier names, prices or bid data are published, and the actual selection is still in progress.</div>
 
+<div class="tldr" role="group" aria-label="In 30 seconds">
+<p class="tldr-k">In 30 seconds</p>
+<ul>
+<li><strong>Problem:</strong> the largest, most technical purchase in a new export food plant, with imported bids that differ in design, energy use and support.</li>
+<li><strong>What I built:</strong> a four-stage Excel framework: mandatory gate, weighted technical score, factory visit, and 10-year cost of ownership.</li>
+<li><strong>Why it matters:</strong> the award rests on evidence, so the cheapest bid on paper cannot win if it costs more to own or fails on safety.</li>
+</ul>
+</div>
+<div class="role-box"><p class="tldr-k">My role</p><p>I designed the framework end to end: the gate requirements, criteria and weights, scoring anchors, factory-visit checklist and the 10-year TCO model in Excel. I lead supplier sourcing for the project and use the framework to compare bids for the owner. The supplier factory visit was made by top management.</p></div>
 <div class="fn" role="group" aria-label="Selection funnel, demo">
 <div class="fn-head"><p>Selection funnel · demo</p><p><b>5</b> bids in · <b>1</b> award</p></div>
 <ol><li><span class="fn-name">Bids received</span><span class="fn-bar" style="--w:100%"><span class="fn-chip ">A</span><span class="fn-chip ">B</span><span class="fn-chip ">C</span><span class="fn-chip ">D</span><span class="fn-chip ">E</span></span><span class="fn-out"></span></li><li><span class="fn-name">Mandatory gate</span><span class="fn-bar" style="--w:80%"><span class="fn-chip ">A</span><span class="fn-chip ">B</span><span class="fn-chip ">D</span><span class="fn-chip ">E</span></span><span class="fn-out"><span class="fn-chip out">C</span><em>HCFC refrigerant</em></span></li><li><span class="fn-name">Technical ≥ 70%</span><span class="fn-bar" style="--w:60%"><span class="fn-chip ">A</span><span class="fn-chip ">B</span><span class="fn-chip ">E</span></span><span class="fn-out"><span class="fn-chip out">D</span><em>Scored 56%</em></span></li><li><span class="fn-name">Factory visit</span><span class="fn-bar" style="--w:40%"><span class="fn-chip ">A</span><span class="fn-chip ">B</span></span><span class="fn-out"><span class="fn-chip out">E</span><em>Steel grade below spec</em></span></li><li><span class="fn-name">Cost &amp; TCO → award</span><span class="fn-bar" style="--w:20%"><span class="fn-chip win">A</span></span><span class="fn-out"><span class="fn-chip out">B</span><em>Rank 2 · 75.1 pts</em></span></li></ol>
@@ -78,7 +87,8 @@
 <div class="table-scroll"><table class="ledger"><caption>Five groups, 100 points</caption><thead><tr><th scope="col">Group</th><th scope="col">Points</th><th scope="col">Sub-criteria (points)</th></tr></thead><tbody><tr><td>A · Technology</td><td>30</td><td>A1 Process performance (10) · A2 Energy efficiency (8) · A3 Hygienic design (6) · A4 Control and data (6)</td></tr><tr><td>B · Capacity</td><td>15</td><td>B1 Guaranteed throughput (8) · B2 Configuration resilience (4) · B3 Expansion path (3)</td></tr><tr><td>C · Landed cost and TCO</td><td>25</td><td>C1 Landed cost (10) · C2 10-year energy cost (10) · C3 Spares and maintenance cost (5)</td></tr><tr><td>D · After-sales</td><td>20</td><td>D1 Response time and local presence (6) · D2 Spares availability (5) · D3 Commissioning and training (4) · D4 Warranty and guarantees (5)</td></tr><tr><td>E · Supplier capability</td><td>10</td><td>E1 Food-industry references (4) · E2 Financial stability (3) · E3 Quality and certification (3)</td></tr><tr><td><strong>Total</strong></td><td><strong>100</strong></td><td></td></tr></tbody></table></div></section>
 
 <section id="gate"><h2>Mandatory gate</h2>
-<div class="table-scroll"><table class="ledger"><caption>Any fail excludes the bid</caption><thead><tr><th scope="col">#</th><th scope="col">Requirement</th><th scope="col">Evidence required</th></tr></thead><tbody><tr><td>G1</td><td>Design output met at the planned drying ratio</td><td>Capacity statement and batch-load calculation</td></tr><tr><td>G2</td><td>Deep-vacuum capability for freeze-drying</td><td>Pump datasheet and P&amp;ID</td></tr><tr><td>G3</td><td>Ice condenser sized above the batch water load</td><td>Condenser capacity and coil temperature</td></tr><tr><td>G4</td><td>Food-grade stainless steel on all product-contact parts</td><td>Material schedule</td></tr><tr><td>G5</td><td>Local power supply design (415 V, 3-phase, 50 Hz)</td><td>Load list and single-line diagram</td></tr><tr><td>G6</td><td>Refrigerant compliant with Bangladesh ODS rules (no HCFC)</td><td>Refrigerant type and charge</td></tr><tr><td>G7</td><td>New equipment within the financing programme&rsquo;s eligible items</td><td>Manufacturer declaration</td></tr><tr><td>G8</td><td>Warranty of at least 12 months from commissioning</td><td>Warranty clause</td></tr><tr><td>G9</td><td>Buyer&rsquo;s right to a factory visit and FAT</td><td>Written acceptance</td></tr><tr><td>G10</td><td>Complete bid: schedule, price, Incoterm, delivery and terms</td><td>Signed bid checklist</td></tr></tbody></table></div></section>
+<p>Ten pass/fail checks on output, vacuum, food-grade materials, refrigerant compliance, warranty and the right to inspect. Any fail excludes the bid before it is scored.</p>
+<details class="more-box"><summary>Show all 10 gate checks</summary><div class="table-scroll"><table class="ledger"><caption>Any fail excludes the bid</caption><thead><tr><th scope="col">#</th><th scope="col">Requirement</th><th scope="col">Evidence required</th></tr></thead><tbody><tr><td>G1</td><td>Design output met at the planned drying ratio</td><td>Capacity statement and batch-load calculation</td></tr><tr><td>G2</td><td>Deep-vacuum capability for freeze-drying</td><td>Pump datasheet and P&amp;ID</td></tr><tr><td>G3</td><td>Ice condenser sized above the batch water load</td><td>Condenser capacity and coil temperature</td></tr><tr><td>G4</td><td>Food-grade stainless steel on all product-contact parts</td><td>Material schedule</td></tr><tr><td>G5</td><td>Local power supply design (415 V, 3-phase, 50 Hz)</td><td>Load list and single-line diagram</td></tr><tr><td>G6</td><td>Refrigerant compliant with Bangladesh ODS rules (no HCFC)</td><td>Refrigerant type and charge</td></tr><tr><td>G7</td><td>New equipment within the financing programme&rsquo;s eligible items</td><td>Manufacturer declaration</td></tr><tr><td>G8</td><td>Warranty of at least 12 months from commissioning</td><td>Warranty clause</td></tr><tr><td>G9</td><td>Buyer&rsquo;s right to a factory visit and FAT</td><td>Written acceptance</td></tr><tr><td>G10</td><td>Complete bid: schedule, price, Incoterm, delivery and terms</td><td>Signed bid checklist</td></tr></tbody></table></div></details></section>
 
 <section id="scoring"><h2>Scoring rules</h2>
 <div class="table-scroll"><table class="ledger"><caption>Score scale (0–5)</caption><thead><tr><th scope="col">Score</th><th scope="col">Rating</th><th scope="col">Rule</th></tr></thead><tbody><tr><td>5</td><td>Substantially exceeds</td><td>Exceeds with documented proof: test data, reference site or guarantee</td></tr><tr><td>4</td><td>Exceeds</td><td>Better than required, partly evidenced</td></tr><tr><td>3</td><td>Meets</td><td>Meets exactly, with evidence</td></tr><tr><td>2</td><td>Partly meets</td><td>Minor gap closable by clarification or a contract clause</td></tr><tr><td>1</td><td>Weak</td><td>Major gap or unsupported claim</td></tr><tr><td>0</td><td>Non-responsive</td><td>Not offered, or no information</td></tr></tbody></table></div>
@@ -90,16 +100,10 @@
 <section id="tco"><h2>Cost of ownership, not price</h2>
 <p>Every bid is normalised to FOB and built up to a commissioned landed cost: equipment, sea freight and insurance, customs duties and taxes, port, C&amp;F and inland transport, installation and commissioning, vendor-specific site works, and mandatory spares. Ten years of energy, maintenance and spares are then discounted to present value. A bid with no energy guarantee is costed at the top of the project&rsquo;s energy benchmark, so a missing guarantee is never rewarded.</p></section>
 
-<section id="demo"><h2>Worked example: five bidders <span class="status status-illustrative">Illustrative data</span></h2>
-<p>The same framework run on five anonymous bidders with demo values. Each column is one bid moving through the four stages; costs are shown as an index, not in money.</p>
-<div class="xl-demo" role="group" aria-label="Demo evaluation workbook, Summary sheet">
-<div class="xl-bar"><span class="xl-file">Supplier_Evaluation_DEMO.xlsx</span><span class="xl-tabs"><span>Setup</span><span>Evaluation</span><span>TCO</span><span class="on">Summary</span></span></div>
-<div class="table-scroll"><table><caption class="sr-only">Five bidders through gate, technical score, factory visit and cost</caption><thead><tr class="xl-cols"><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><th scope="col"><span class="xl-n">1</span>Metric</th><th scope="col" class="win">Supplier A</th><th scope="col">Supplier B</th><th scope="col">Supplier C</th><th scope="col">Supplier D</th><th scope="col">Supplier E</th></tr></thead><tbody><tr><th scope="row"><span class="xl-n">2</span>Stage 1 · Mandatory gate</th><td class="win">Pass</td><td>Pass</td><td><b class="x">Excluded</b></td><td>Pass</td><td>Pass</td></tr><tr><th scope="row"><span class="xl-n">3</span>Stage 2 · Technical score (of 75)</th><td class="win">61.4 (82%)</td><td>53.6 (71%)</td><td>—</td><td>42.0 (56%)</td><td>59.2 (79%)</td></tr><tr><th scope="row"><span class="xl-n">4</span>Opens cost envelope? (≥ 70%)</th><td class="win">Yes</td><td>Yes</td><td>—</td><td><b class="x">No</b></td><td>Yes</td></tr><tr><th scope="row"><span class="xl-n">5</span>Stage 3 · Factory visit</th><td class="win">86%</td><td>64%</td><td>—</td><td>—</td><td><b class="x">Failed</b>: steel grade (G4)</td></tr><tr><th scope="row"><span class="xl-n">6</span>Landed cost (index, B = 100)</th><td class="win">109.5</td><td><b>100</b></td><td>114.5</td><td><b>91.7</b></td><td>104.8</td></tr><tr><th scope="row"><span class="xl-n">7</span>10-year TCO (index, A = 100)</th><td class="win"><b>100</b></td><td>119.1</td><td>99.3</td><td>103.7</td><td><b>96.5</b></td></tr><tr><th scope="row"><span class="xl-n">8</span>Stage 4 · Cost score (of 25)</th><td class="win">24.1</td><td>21.5</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><span class="xl-n">9</span>Total score (of 100)</th><td class="win"><b>85.5</b></td><td>75.1</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><span class="xl-n">10</span>Rank</th><td class="win"><b>1 · Selected</b></td><td>2</td><td>Out at gate</td><td>Out at technical</td><td>Out at visit</td></tr></tbody></table></div>
-<div class="xl-result"><span>Recommended supplier</span><strong>Supplier A</strong><em>Lead of 10.5 points · same winner when 5 points move between technology and cost</em></div>
-</div>
-<h3 id="try">Try it: live demo</h3>
-<p>The same workbook logic runs below. Change a score, a gate or visit result, or a cost, and the ranking and recommendation update. Values are illustrative; costs are an index (Supplier B&rsquo;s landed cost = 100). Try failing Supplier A at the factory visit, or tick Supplier Bor ticking Supplier B&rsquo;s energy guarantee.rsquo;s energy guarantee on the Cost sheet and watch the gap close.</p>
-<div class="xl-demo xl-live" id="se-demo" data-tab="Technical"><noscript><p>The live demo needs JavaScript. The table above shows the same result.</p></noscript></div>
+<section id="demo"><h2>Live demo: five bidders <span class="status status-illustrative">Illustrative data</span></h2>
+<p>The same framework run on five anonymous bidders with demo values. The workbook below is live: it opens on the Summary sheet, and the other sheets let you change any input. Costs are shown as an index, not in money.</p>
+<p id="try"><strong>Try it.</strong> Change a score, a gate or visit result, or a cost, and the ranking and recommendation update. Costs are an index (Supplier B&rsquo;s landed cost = 100). Try failing Supplier A at the factory visit, or tick Supplier B&rsquo;s energy guarantee on the Cost sheet and watch the gap close.</p>
+<div class="xl-demo xl-live" id="se-demo" data-tab="Summary"><noscript><p>The live demo needs JavaScript. The table above shows the same result.</p></noscript></div>
 <p class="sr-only" id="se-demo-live" aria-live="polite"></p>
 <p><strong>What the example shows.</strong> The lowest price did not win, and neither did the lowest cost of ownership:</p>
 <ul>
@@ -111,6 +115,7 @@
 </ul>
 <p><strong>Skills used:</strong> strategic sourcing, weighted multi-criteria evaluation, total cost of ownership, landed cost, technical due diligence, Excel modelling.</p></section>
 
+<div class="cta-box"><p><strong>Want to walk through the real framework?</strong> I can take you through the workbook and how it was built in an interview.</p><p class="cta-actions"><a class="btn" href="../assets/cv/Md_Mamunur_Rashid_CV.pdf" download>Download CV</a> <a class="btn btn-ghost" href="../index.html#contact">Contact me</a></p></div>
         </article>
       </div>
     </div>
@@ -130,6 +135,6 @@
     </div>
   </footer>
   <script src="../assets/js/main.js?v=20261208-2" defer></script>
-  <script src="../assets/js/supplier-eval-demo.js?v=20261217-6" defer></script>
+  <script src="../assets/js/supplier-eval-demo.js?v=20261217-7" defer></script>
 </body>
 </html>
