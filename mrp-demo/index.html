@@ -307,7 +307,7 @@ const MRP = (() => {
         orders.push({ key: rb * 100000 + llc[it.code] * 1000 + i * (H + 1) + t + 1, item: it.code, desc: it.desc,
           type: it.mb === 'Make' ? 'Work order' : 'Purchase req.', llc: llc[it.code], relB: rb, dueB: t,
           relDate: rb === 0 ? null : iso(ps + 7 * (rb - 1) * DAY), dueDate: t === 0 ? null : iso(ps + 7 * (t - 1) * DAY),
-          qty: r.RC[t], uom: it.uom, status: rb === 0 ? 'PAST DUE — expedite' : rb === 1 ? 'RELEASE NOW' : 'Planned' });
+          qty: r.RC[t], uom: it.uom, status: rb === 0 ? 'PAST DUE: expedite' : rb === 1 ? 'RELEASE NOW' : 'Planned' });
       }
     });
     orders.sort((a, b) => a.key - b.key);
@@ -1294,7 +1294,7 @@ function renderBOM() {
 function renderOO() {
   $('tOO').innerHTML = `<tr><th>Order no.</th><th>Item</th><th>Description</th><th>Due date</th><th>Week</th><th class="n">Open qty</th><th>Status</th><th>Components issued? (WOs)</th></tr>` +
     S.sr.map((o, i) => { const it = itemOf(o.item), b = MRP.pd(o.due) < PS() ? 0 : Math.floor((MRP.pd(o.due) - PS()) / (7 * MRP.DAY)) + 1;
-      const st = b === 0 ? 'PAST DUE — confirm or expedite' : b > S.H ? 'Beyond horizon — not netted' : 'OK';
+      const st = b === 0 ? 'PAST DUE: confirm or expedite' : b > S.H ? 'Beyond horizon: not netted' : 'OK';
       return `<tr><td>${o.no}${o.created ? '<span class="chip">created here</span>' : ''}</td><td><a href="#" data-rec="${o.item}">${o.item}</a></td><td>${esc(it.desc)}</td><td><input type="date" value="${o.due}" data-oo="${i},due"></td><td>${b === 0 ? 'Past due' : b > S.H ? 'Beyond W' + S.H : 'W' + b}</td><td class="n">${fmt(o.qty)}</td><td>${b === 0 ? `<span class="pill p1">${st}</span>` : st}</td><td>${it.mb === 'Make' ? `<select data-oo="${i},issued"><option ${o.issued !== 'Yes' ? 'selected' : ''}>No</option><option ${o.issued === 'Yes' ? 'selected' : ''}>Yes</option></select>` : ''}</td></tr>`; }).join('');
 }
 function renderRec() {
@@ -1313,7 +1313,7 @@ function renderRec() {
 }
 function renderPO() {
   $('tPO').innerHTML = `<tr><th>Select</th><th class="n">#</th><th>Item</th><th>Description</th><th>Order type</th><th class="n">LLC</th><th>Release week</th><th>Release date</th><th>Due week</th><th>Due date</th><th class="n">Qty</th><th>UoM</th><th>Status</th><th>Document</th></tr>` +
-    R.orders.map(o => `<tr><td><input type="checkbox" data-sel="${o.n}" ${ui.sel.has(o.n) ? 'checked' : ''} ${o.doc ? 'disabled' : ''}></td><td class="n">${o.n}</td><td><a href="#" data-rec="${o.item}">${o.item}</a></td><td>${esc(o.desc)}</td><td>${o.type}</td><td class="n">${o.llc}</td><td>${o.relB ? 'W' + o.relB : 'Past due'}</td><td>${dfmt(o.relDate)}</td><td>${o.dueB ? 'W' + o.dueB : 'Past due'}</td><td>${dfmt(o.dueDate)}</td><td class="n"><b>${fmt(o.qty)}</b></td><td>${o.uom}</td><td>${o.relB === 0 ? '<span class="pill p1">PAST DUE — expedite</span>' : o.relB === 1 ? '<span class="pill p3">RELEASE NOW</span>' : 'Planned'}</td><td>${o.doc}</td></tr>`).join('');
+    R.orders.map(o => `<tr><td><input type="checkbox" data-sel="${o.n}" ${ui.sel.has(o.n) ? 'checked' : ''} ${o.doc ? 'disabled' : ''}></td><td class="n">${o.n}</td><td><a href="#" data-rec="${o.item}">${o.item}</a></td><td>${esc(o.desc)}</td><td>${o.type}</td><td class="n">${o.llc}</td><td>${o.relB ? 'W' + o.relB : 'Past due'}</td><td>${dfmt(o.relDate)}</td><td>${o.dueB ? 'W' + o.dueB : 'Past due'}</td><td>${dfmt(o.dueDate)}</td><td class="n"><b>${fmt(o.qty)}</b></td><td>${o.uom}</td><td>${o.relB === 0 ? '<span class="pill p1">PAST DUE: expedite</span>' : o.relB === 1 ? '<span class="pill p3">RELEASE NOW</span>' : 'Planned'}</td><td>${o.doc}</td></tr>`).join('');
 }
 function renderExc() {
   $('tExc').innerHTML = `<tr><th>Item</th><th>Description</th><th class="n">LLC</th><th>Action</th><th>When</th><th class="n">Qty</th><th>Message</th></tr>` +

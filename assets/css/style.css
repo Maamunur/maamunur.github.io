@@ -1158,3 +1158,8 @@ main .reco blockquote p { margin: 0; font-family: var(--serif, Georgia), serif; 
 .reco-more a { color: var(--navy-800); font-weight: 600; }
 .reco-more a::after { content: " \2192"; color: var(--gold-700); }
 @media (max-width: 900px) { .recos { grid-template-columns: minmax(0, 1fr); } }
+
+/* Portrait: soft oval fade so the cropped shoulders blend into the page (Dec 2026) */
+.portrait img { -webkit-mask-image: radial-gradient(ellipse 52% 66% at 50% 38%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 52% 66% at 50% 38%, #000 72%, transparent 100%); }
+main .hero .role, main .hero .lead { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.skills-line { color: var(--ink-soft); }
