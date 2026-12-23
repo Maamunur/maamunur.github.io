@@ -46,7 +46,7 @@
   function render() {
     var w = CRITERIA.map(function (c) { return c.w; });
     var total = w.reduce(function (a, b) { return a + b; }, 0);
-    sumEl.textContent = 'Weights total ' + total + '%' + (total === 100 ? '' : ' — scores are normalised to 100');
+    sumEl.textContent = 'Weights total ' + total + '%' + (total === 100 ? '' : '. Scores are normalized to 100.');
     sumEl.classList.toggle('warn', total !== 100);
     var rows = SUPPLIERS.map(function (s) {
       var pts = total ? s.s.reduce(function (a, v, i) { return a + v * w[i]; }, 0) / (5 * total) * 100 : 0;
