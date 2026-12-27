@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risk profile | Md. Mamunur Rashid, PMP</title>
+  <meta name="description" content="Deep dive: the risk profile of a greenfield freeze-dried food plant: a risk register, response plans, Monte Carlo cost and schedule simulation and key risk indicators, with a live demo workbook.">
+  <meta name="author" content="Md. Mamunur Rashid">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="canonical" href="https://maamunur.github.io/projects/risk-profile-freeze-dried.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Md. Mamunur Rashid, PMP">
+  <meta property="og:title" content="Risk profile | Md. Mamunur Rashid, PMP">
+  <meta property="og:description" content="Deep dive: the risk profile of a greenfield freeze-dried food plant: a risk register, response plans, Monte Carlo cost and schedule simulation and key risk indicators, with a live demo workbook.">
+  <meta property="og:url" content="https://maamunur.github.io/projects/risk-profile-freeze-dried.html">
+  <meta property="og:image" content="https://maamunur.github.io/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261227-1">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="Md. Mamunur Rashid, home">
+        <span class="brand-mark brand-logo" aria-hidden="true"><img src="../assets/img/logo-mr.svg" alt="" width="42" height="42"></span>
+        <span class="brand-name">Md. Mamunur Rashid<small>Procurement &middot; Sourcing &middot; Supply Chain</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#career">Experience</a></li>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#credentials">Credentials</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+          <li><a class="btn btn-sm" href="../assets/cv/Md_Mamunur_Rashid_CV.pdf" download>Download CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <p class="crumb"><a href="../index.html#projects">← All case studies</a><span class="crumb-sep" aria-hidden="true">·</span><a href="freeze-dried-food-plant.html">Part of: Freeze-dried fruits &amp; vegetables plant</a></p>
+        <p class="eyebrow">Deep dive · Freeze-dried fruits plant</p>
+        <h1 id="case-title">Risk profile</h1>
+        <p class="sub">What could stop the plant from being approved, funded, built on time or sold at the planned price, how likely each threat is, and what it costs to reduce it before the money is committed.</p>
+        <div class="case-meta"><div><span>Context</span><strong>Greenfield export food plant</strong></div><div><span>Format</span><strong>Excel risk workbook</strong></div><div><span>Year</span><strong>2026</strong></div><div><span>Status</span><strong>Planning document</strong></div></div>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <div class="wrap">
+        <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#what">What it covers</a></li><li><a href="#how">How it works</a></li><li><a href="#demo">Live demo</a></li><li><a href="#learn">What it shows</a></li></ul></nav>
+        <article class="prose">
+
+<div class="tldr" role="group" aria-label="Summary">
+<p class="tldr-k">Summary</p>
+<p>A greenfield plant carries most of its risk before it produces anything: approvals, financing, imported equipment, construction and an unproven export market. I built a risk workbook that rates every threat on probability and impact, plans a response with an owner and a trigger, and simulates the cost and schedule 1,000 times to test whether the contingency is enough. The live demo below works the same way, with demo data.</p>
+</div>
+<div class="role-box"><p class="tldr-k">My role</p><p>I built the workbook during project planning: the register, rating scales, response plans, simulation and indicators. The ratings are a first pass and are confirmed with the risk owners before they are used for financing.</p></div>
+
+<div class="note-box"><strong>Demo data.</strong> The real risk profile is confidential. The demo uses 15 generic risks and shows cost as an index (capital budget = 100). No suppliers, prices, financial results, lenders or locations are published.</div>
+
+<section id="what"><h2>What it covers</h2>
+<ol class="phases"><li><div><strong>Register</strong>Each threat and opportunity has a cause, event and effect, a phase, linked schedule activities, an owner and the date from which it can occur.</div></li><li><div><strong>Rating</strong>Probability and impact on a 5-point scale. Impact is the highest of four measures: capital cost, delay to start, value lost, and quality, safety or financing.</div></li><li><div><strong>Responses</strong>A strategy (avoid, mitigate, transfer or accept), actions, cost, trigger, fallback plan and any secondary risk, rated again after the response.</div></li><li><div><strong>Simulation</strong>1,000 runs of cost and schedule, before and after responses, read at P50, P80 and P90 against the contingency.</div></li><li><div><strong>Indicators</strong>Key risk indicators with amber and red limits, updated monthly, so a risk is seen rising before it happens.</div></li></ol>
+</section>
+
+<section id="how"><h2>How it works</h2>
+<p>The score is the probability rating times the impact rating. A threat with a high impact is never rated below Medium, however unlikely it looks. The process follows the PMI Standard for Risk Management, with a proposed risk appetite (contingency at P80) for the Board to approve.</p>
+<p>In each simulated run every risk either happens or does not, according to its probability. When it happens, its cost and delay are drawn from a range around the estimate, and base-estimate uncertainty is added. Delays on the critical path move the start date. The runs are sorted to read the contingency needed at each confidence level.</p>
+</section>
+
+<section id="demo"><h2>Live demo <span class="status status-illustrative">Illustrative data</span></h2>
+<p>Try it: on the Responses sheet, untick the power connection or the advance payment response and watch the heat map and contingency change. On the Simulation sheet, move the contingency and see the chance that it is enough.</p>
+<div class="xl-demo xl-live pct rpd" id="rpd-demo"><noscript><p>The live demo needs JavaScript.</p></noscript></div>
+<p class="sr-only" id="rpd-demo-live" aria-live="polite"></p>
+</section>
+
+<section id="learn"><h2>What it shows</h2>
+<ul>
+<li><strong>The contingency only works with the responses.</strong> In the demo, a contingency of 8 points covers about 1 run in 7 before responses and about 4 in 5 after them. The responses need their own budget line.</li>
+<li><strong>Payment terms are a risk decision.</strong> Paying a supplier in full before shipment leaves the whole order exposed. Payment by L/C or against an advance payment guarantee, with a retention to site acceptance, moves most of that risk off the project.</li>
+<li><strong>Check the basis of a supplier&rsquo;s rating.</strong> Capacity quoted per batch can mean raw or prepared material. A written performance guarantee closes that gap before the order is placed.</li>
+<li><strong>Look for single points of failure.</strong> One cold store chamber or one power line can stop a season. Splitting the store or adding a standby supply is often cheaper than the loss.</li>
+</ul>
+<p class="skills-line">Skills used: risk identification and analysis (PMBOK 7, PMI risk standard), Monte Carlo simulation, contingency planning, response planning, key risk indicators, Excel modeling.</p></section>
+
+<div class="cta-box"><p><strong>Want to see how the real profile is used?</strong> I can walk you through it in an interview.</p><p class="cta-actions"><a class="btn" href="../assets/cv/Md_Mamunur_Rashid_CV.pdf" download>Download CV</a> <a class="btn btn-ghost" href="../index.html#contact">Contact me</a></p></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="next-case">
+      <div class="wrap">
+        <a href="freeze-dried-food-plant.html">← Back to the freeze-dried plant</a>
+        <a class="btn" href="stakeholder-map-freeze-dried.html">Previous deep dive: Stakeholder map</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Md. Mamunur Rashid</span>
+      <span>Figures are from personal records. Confidential company and supplier details are withheld.</span>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js?v=20261208-2" defer></script>
+  <script src="../assets/js/risk-profile-demo.js?v=20261227-1" defer></script>
+</body>
+</html>
