@@ -147,7 +147,7 @@ if (typeof module !== 'undefined') module.exports = RPD;
       });
       sw.appendChild(lab); root.appendChild(sw);
       var hm = h('div', { 'class': 'rpd-heatwrap' });
-      hm.innerHTML = '<p class="rpd-axis">Probability ↑ · Impact →</p>' + heat(rs, map) + '<p class="rpd-note">Numbers are risk IDs: 03 = R03. Turn responses on or off in the Responses sheet.</p>';
+      hm.innerHTML = '<p class="rpd-axis">Probability ↑ · Impact →</p>' + heat(rs, map) + '<p class="rpd-note">Numbers are risk IDs: 03 = R03.</p>';
       root.appendChild(hm);
       var top = rs.slice().sort(function (a, b) { return b.before.s - a.before.s || a.id.localeCompare(b.id); }).slice(0, 6);
       var w = h('div', { 'class': 'table-scroll' }), t = h('table');
@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = RPD;
       top.forEach(function (x) { bd.innerHTML += '<tr><th scope="row">' + x.id + ' · ' + x.name + '</th><td>' + x.before.s + '</td><td>' + badge(x.before.r) + '</td><td>' + badge(x.now.r) + '</td><td>' + x.strat + '</td><td>' + x.owner + '</td></tr>'; });
       t.appendChild(bd); w.appendChild(t); root.appendChild(w);
     } else if (tab === 'Register') {
-      root.appendChild(h('p', { 'class': 'rpd-help' }, 'Yellow cells are inputs. Impact is the highest of cost, delay and other (quality, safety, market or financing, 1 to 5). Score = probability rating × impact rating.'));
+      root.appendChild(h('p', { 'class': 'rpd-help' }, 'Yellow cells are inputs. Score = probability × impact.'));
       var w2 = h('div', { 'class': 'table-scroll' }), t2 = h('table');
       t2.innerHTML = '<thead><tr><th scope="col">Risk</th><th scope="col">Category</th><th scope="col">Probability %</th><th scope="col">Cost (index)</th><th scope="col">Delay (days)</th><th scope="col">Other (1-5)</th><th scope="col">P × I</th><th scope="col">Rating</th></tr></thead>';
       var b2 = h('tbody');
@@ -174,7 +174,7 @@ if (typeof module !== 'undefined') module.exports = RPD;
       });
       t2.appendChild(b2); w2.appendChild(t2); root.appendChild(w2);
     } else if (tab === 'Responses') {
-      root.appendChild(h('p', { 'class': 'rpd-help' }, 'Tick a response to put it in place. The dashboard, heat map and simulation use the after-response values for every ticked row.'));
+      root.appendChild(h('p', { 'class': 'rpd-help' }, 'Untick a response to see the risk without it.'));
       var w3 = h('div', { 'class': 'table-scroll' }), t3 = h('table');
       t3.innerHTML = '<thead><tr><th scope="col">Risk</th><th scope="col">In place</th><th scope="col">Strategy</th><th scope="col">Action</th><th scope="col">Cost (index)</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>';
       var b3 = h('tbody');
@@ -203,7 +203,7 @@ if (typeof module !== 'undefined') module.exports = RPD;
           '<dl><div><dt>P50</dt><dd>' + f1(R2.p50) + '</dd></div><div><dt>P80</dt><dd>' + f1(R2.p80) + '</dd></div><div><dt>P90</dt><dd>' + f1(R2.p90) + '</dd></div><div><dt>Contingency enough</dt><dd>' + pct(R2.enough) + '</dd></div><div><dt>Delay P80</dt><dd>' + Math.round(R2.d80) + ' d</dd></div>' + (m[0] === 'now' ? '<div><dt>Response cost</dt><dd>' + f1(R2.resp) + '</dd></div>' : '') + '</dl></div>';
       });
       root.appendChild(sm);
-      root.appendChild(h('p', { 'class': 'rpd-note' }, 'Each run draws every risk against its probability, then a cost and delay from a range around its value, plus base-estimate uncertainty. Bars beyond the contingency are shaded. The seed is fixed, so results repeat.'));
+      root.appendChild(h('p', { 'class': 'rpd-note' }, '1,000 runs. Shaded bars are runs that exceed the contingency.'));
     } else {
       var K = RPD.kri(st), w4 = h('div', { 'class': 'table-scroll' }), t4 = h('table');
       t4.innerHTML = '<thead><tr><th scope="col">Indicator</th><th scope="col">Linked risk</th><th scope="col">Unit</th><th scope="col">Amber</th><th scope="col">Red</th><th scope="col">Latest value</th><th scope="col">Status</th></tr></thead>';
